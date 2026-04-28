@@ -1,0 +1,36 @@
+{
+  "name": "squeeth-arb-framework",
+  "version": "1.0.0",
+  "description": "Squeeth Power Perpetual Arbitrage Framework",
+  "license": "MIT",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "test:coverage": "hardhat coverage",
+    "test:gas": "REPORT_GAS=true hardhat test",
+    "deploy:sepolia": "hardhat deploy --network sepolia --tags core",
+    "deploy:sepolia:all": "hardhat deploy --network sepolia",
+    "deploy:local": "hardhat deploy --network hardhat",
+    "verify:sepolia": "hardhat --network sepolia etherscan-verify --force-license",
+    "node": "hardhat node",
+    "clean": "hardhat clean",
+    "size": "hardhat size-contracts"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@nomicfoundation/hardhat-verify": "^2.0.0",
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.0",
+    "@nomicfoundation/hardhat-ethers": "^3.0.0",
+    "@typechain/hardhat": "^9.0.0",
+    "@typechain/ethers-v6": "^0.5.0",
+    "chai": "^4.3.10",
+    "hardhat": "^2.19.0",
+    "hardhat-abi-exporter": "^2.10.1",
+    "hardhat-deploy": "^0.11.0",
+    "hardhat-gas-reporter": "^1.0.8",
+    "solidity-coverage": "^0.8.5",
+    "typechain": "^8.3.0",
+    "dotenv": "^16.3.1",
+    "mocha": "^10.2.0"
+  }
+}

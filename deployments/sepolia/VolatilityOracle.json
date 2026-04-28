@@ -1,0 +1,1187 @@
+{
+  "address": "0xD9e3c3dFe9872454F35Bd567c1A267C35FE0BbAd",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_maxDataAge",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_minUpdateInterval",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_version",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidConfidence",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidVariance",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "StaleData",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TooSoonToUpdate",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "Unauthorized",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "oldAdmin",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newAdmin",
+          "type": "address"
+        }
+      ],
+      "name": "AdminTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "maxDataAge",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "minUpdateInterval",
+          "type": "uint256"
+        }
+      ],
+      "name": "ParametersUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "updater",
+          "type": "address"
+        }
+      ],
+      "name": "UpdaterAdded",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "updater",
+          "type": "address"
+        }
+      ],
+      "name": "UpdaterRemoved",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "oldVersion",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newVersion",
+          "type": "uint256"
+        }
+      ],
+      "name": "VersionUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "variance",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "volatility",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "regime",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "modelHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "VolatilityUpdated",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "updater",
+          "type": "address"
+        }
+      ],
+      "name": "addUpdater",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "admin",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "timestamp",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "variance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "volatility",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "confidence",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "regime",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "hestonVariance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "egarchVariance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "ivVariance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "ethPrice",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "modelHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct VolatilityOracle.VolatilityData[]",
+          "name": "dataList",
+          "type": "tuple[]"
+        }
+      ],
+      "name": "batchUpdateVolatility",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "keepLast",
+          "type": "uint256"
+        }
+      ],
+      "name": "clearHistory",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "n",
+          "type": "uint256"
+        }
+      ],
+      "name": "getAverageVariance",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getFusionWeights",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "hestonWeight",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "egarchWeight",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "ivWeight",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct VolatilityOracle.FusionWeights",
+          "name": "weights",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        }
+      ],
+      "name": "getHistoricalData",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "timestamp",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "variance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "volatility",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "confidence",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "regime",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "hestonVariance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "egarchVariance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "ivVariance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "ethPrice",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "modelHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct VolatilityOracle.VolatilityData",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getHistoryCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getLatestVolatility",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "timestamp",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "variance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "volatility",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "confidence",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "regime",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "hestonVariance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "egarchVariance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "ivVariance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "ethPrice",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "modelHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct VolatilityOracle.VolatilityData",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getRegime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "regime",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getVarianceWithCheck",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "variance",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isStale",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "history",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "variance",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "volatility",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "confidence",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "regime",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "hestonVariance",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "egarchVariance",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "ivVariance",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "ethPrice",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "modelHash",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "isFresh",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "isFresh",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "ageSeconds",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "isUpdater",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "lastUpdateTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "latestData",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "variance",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "volatility",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "confidence",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "regime",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "hestonVariance",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "egarchVariance",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "ivVariance",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "ethPrice",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "modelHash",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxDataAge",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "minUpdateInterval",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "updater",
+          "type": "address"
+        }
+      ],
+      "name": "removeUpdater",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_maxDataAge",
+          "type": "uint256"
+        }
+      ],
+      "name": "setMaxDataAge",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_minUpdateInterval",
+          "type": "uint256"
+        }
+      ],
+      "name": "setMinUpdateInterval",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newAdmin",
+          "type": "address"
+        }
+      ],
+      "name": "transferAdmin",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "newVersion",
+          "type": "uint256"
+        }
+      ],
+      "name": "updateVersion",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "timestamp",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "variance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "volatility",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "confidence",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "regime",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "hestonVariance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "egarchVariance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "ivVariance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "ethPrice",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "modelHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct VolatilityOracle.VolatilityData",
+          "name": "data",
+          "type": "tuple"
+        },
+        {
+          "internalType": "bytes",
+          "name": "signature",
+          "type": "bytes"
+        }
+      ],
+      "name": "updateVolatility",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "version",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x0d3a1d466b268c171c9952e874ec9fa5ac1f3328c3bd16a95f16c0154a8ab23c",
+  "receipt": {
+    "to": null,
+    "from": "0x5038d5Ad678b12F4B1824B8299F7f69d397cc039",
+    "contractAddress": "0xD9e3c3dFe9872454F35Bd567c1A267C35FE0BbAd",
+    "transactionIndex": 171,
+    "gasUsed": "1203299",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0xa8d022b6df9d350d1a8b9bcd07351d1ff30ac993c7175b9540b663bde747b70e",
+    "transactionHash": "0x0d3a1d466b268c171c9952e874ec9fa5ac1f3328c3bd16a95f16c0154a8ab23c",
+    "logs": [],
+    "blockNumber": 10712188,
+    "cumulativeGasUsed": "26762782",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    3600,
+    300,
+    1
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "d3e924cfe18277cd1a075aa00e7db1bd",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_maxDataAge\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"_minUpdateInterval\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"_version\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"InvalidConfidence\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidVariance\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"StaleData\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"TooSoonToUpdate\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"Unauthorized\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"oldAdmin\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newAdmin\",\"type\":\"address\"}],\"name\":\"AdminTransferred\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"maxDataAge\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"minUpdateInterval\",\"type\":\"uint256\"}],\"name\":\"ParametersUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"updater\",\"type\":\"address\"}],\"name\":\"UpdaterAdded\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"updater\",\"type\":\"address\"}],\"name\":\"UpdaterRemoved\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"oldVersion\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newVersion\",\"type\":\"uint256\"}],\"name\":\"VersionUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"variance\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"volatility\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"regime\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"modelHash\",\"type\":\"bytes32\"}],\"name\":\"VolatilityUpdated\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"updater\",\"type\":\"address\"}],\"name\":\"addUpdater\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"admin\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"variance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"volatility\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"confidence\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"regime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"hestonVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"egarchVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"ivVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"ethPrice\",\"type\":\"uint256\"},{\"internalType\":\"bytes32\",\"name\":\"modelHash\",\"type\":\"bytes32\"}],\"internalType\":\"struct VolatilityOracle.VolatilityData[]\",\"name\":\"dataList\",\"type\":\"tuple[]\"}],\"name\":\"batchUpdateVolatility\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"keepLast\",\"type\":\"uint256\"}],\"name\":\"clearHistory\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"n\",\"type\":\"uint256\"}],\"name\":\"getAverageVariance\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getFusionWeights\",\"outputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"hestonWeight\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"egarchWeight\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"ivWeight\",\"type\":\"uint256\"}],\"internalType\":\"struct VolatilityOracle.FusionWeights\",\"name\":\"weights\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"}],\"name\":\"getHistoricalData\",\"outputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"variance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"volatility\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"confidence\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"regime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"hestonVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"egarchVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"ivVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"ethPrice\",\"type\":\"uint256\"},{\"internalType\":\"bytes32\",\"name\":\"modelHash\",\"type\":\"bytes32\"}],\"internalType\":\"struct VolatilityOracle.VolatilityData\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getHistoryCount\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getLatestVolatility\",\"outputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"variance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"volatility\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"confidence\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"regime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"hestonVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"egarchVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"ivVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"ethPrice\",\"type\":\"uint256\"},{\"internalType\":\"bytes32\",\"name\":\"modelHash\",\"type\":\"bytes32\"}],\"internalType\":\"struct VolatilityOracle.VolatilityData\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getRegime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"regime\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getVarianceWithCheck\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"variance\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isStale\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"history\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"variance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"volatility\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"confidence\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"regime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"hestonVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"egarchVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"ivVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"ethPrice\",\"type\":\"uint256\"},{\"internalType\":\"bytes32\",\"name\":\"modelHash\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"isFresh\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"isFresh\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"ageSeconds\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"isUpdater\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"lastUpdateTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"latestData\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"variance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"volatility\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"confidence\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"regime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"hestonVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"egarchVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"ivVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"ethPrice\",\"type\":\"uint256\"},{\"internalType\":\"bytes32\",\"name\":\"modelHash\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"maxDataAge\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"minUpdateInterval\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"updater\",\"type\":\"address\"}],\"name\":\"removeUpdater\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_maxDataAge\",\"type\":\"uint256\"}],\"name\":\"setMaxDataAge\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_minUpdateInterval\",\"type\":\"uint256\"}],\"name\":\"setMinUpdateInterval\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newAdmin\",\"type\":\"address\"}],\"name\":\"transferAdmin\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"newVersion\",\"type\":\"uint256\"}],\"name\":\"updateVersion\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"variance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"volatility\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"confidence\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"regime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"hestonVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"egarchVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"ivVariance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"ethPrice\",\"type\":\"uint256\"},{\"internalType\":\"bytes32\",\"name\":\"modelHash\",\"type\":\"bytes32\"}],\"internalType\":\"struct VolatilityOracle.VolatilityData\",\"name\":\"data\",\"type\":\"tuple\"},{\"internalType\":\"bytes\",\"name\":\"signature\",\"type\":\"bytes\"}],\"name\":\"updateVolatility\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"version\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Provides time-stamped volatility data for on-chain consumption\",\"kind\":\"dev\",\"methods\":{\"batchUpdateVolatility((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,bytes32)[])\":{\"params\":{\"dataList\":\"Array of historical volatility data points\"}},\"clearHistory(uint256)\":{\"params\":{\"keepLast\":\"Number of recent entries to keep\"}},\"getAverageVariance(uint256)\":{\"params\":{\"n\":\"Number of data points to average\"}},\"getFusionWeights()\":{\"details\":\"Calculated from individual model contributions\"},\"getHistoricalData(uint256)\":{\"params\":{\"index\":\"Index in history array\"}},\"getLatestVolatility()\":{\"details\":\"Reverts if data is stale\"},\"getRegime()\":{\"returns\":{\"regime\":\"Current regime (0-3)\"}},\"getVarianceWithCheck()\":{\"returns\":{\"isStale\":\"Whether data is stale\",\"variance\":\"Current variance\"}},\"isFresh()\":{\"returns\":{\"ageSeconds\":\"Age of data in seconds\",\"isFresh\":\"Whether data is within max age\"}},\"updateVolatility((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,bytes32),bytes)\":{\"params\":{\"data\":\"New volatility data\",\"signature\":\"Signature from authorized updater\"}}},\"title\":\"VolatilityOracle\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"admin()\":{\"notice\":\"Oracle admin\"},\"batchUpdateVolatility((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,bytes32)[])\":{\"notice\":\"Batch update with historical data\"},\"clearHistory(uint256)\":{\"notice\":\"Clear historical data (gas optimization)\"},\"getAverageVariance(uint256)\":{\"notice\":\"Get average variance over last N data points\"},\"getFusionWeights()\":{\"notice\":\"Get fusion weights used for latest forecast\"},\"getHistoricalData(uint256)\":{\"notice\":\"Get historical data point\"},\"getHistoryCount()\":{\"notice\":\"Get historical data count\"},\"getLatestVolatility()\":{\"notice\":\"Get latest volatility data\"},\"getRegime()\":{\"notice\":\"Get volatility regime\"},\"getVarianceWithCheck()\":{\"notice\":\"Get variance with staleness check\"},\"history(uint256)\":{\"notice\":\"Historical data storage\"},\"isFresh()\":{\"notice\":\"Check if oracle data is fresh\"},\"isUpdater(address)\":{\"notice\":\"Authorized updater addresses\"},\"lastUpdateTime()\":{\"notice\":\"Last update timestamp\"},\"latestData()\":{\"notice\":\"Latest volatility data\"},\"maxDataAge()\":{\"notice\":\"Maximum age of data before considered stale\"},\"minUpdateInterval()\":{\"notice\":\"Minimum update interval\"},\"updateVolatility((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,bytes32),bytes)\":{\"notice\":\"Update volatility forecast\"},\"version()\":{\"notice\":\"Oracle version for compatibility tracking\"}},\"notice\":\"Stores and validates volatility forecasts from off-chain models\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/VolatilityOracle.sol\":\"VolatilityOracle\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"contracts/VolatilityOracle.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.20;\\n\\n/**\\n * @title VolatilityOracle\\n * @notice Stores and validates volatility forecasts from off-chain models\\n * @dev Provides time-stamped volatility data for on-chain consumption\\n */\\ncontract VolatilityOracle {\\n    // ========================================================================\\n    // State Variables\\n    // ========================================================================\\n\\n    /// @notice Oracle admin\\n    address public admin;\\n\\n    /// @notice Authorized updater addresses\\n    mapping(address => bool) public isUpdater;\\n\\n    /// @notice Latest volatility data\\n    VolatilityData public latestData;\\n\\n    /// @notice Historical data storage\\n    VolatilityData[] public history;\\n\\n    /// @notice Maximum age of data before considered stale\\n    uint256 public maxDataAge;\\n\\n    /// @notice Minimum update interval\\n    uint256 public minUpdateInterval;\\n\\n    /// @notice Last update timestamp\\n    uint256 public lastUpdateTime;\\n\\n    /// @notice Oracle version for compatibility tracking\\n    uint256 public version;\\n\\n    // ========================================================================\\n    // Structs\\n    // ========================================================================\\n\\n    struct VolatilityData {\\n        uint256 timestamp;           // When forecast was generated\\n        uint256 variance;            // Forecasted variance (scaled 1e18)\\n        uint256 volatility;          // Forecasted volatility (scaled 1e18)\\n        uint256 confidence;          // Confidence score (0-100, scaled 1e2)\\n        uint256 regime;              // Volatility regime (0=low, 1=normal, 2=elevated, 3=extreme)\\n        uint256 hestonVariance;      // Heston model variance\\n        uint256 egarchVariance;      // EGARCH model variance\\n        uint256 ivVariance;          // IV surface variance\\n        uint256 ethPrice;            // ETH price at forecast time\\n        bytes32 modelHash;           // Hash of model configuration\\n    }\\n\\n    struct FusionWeights {\\n        uint256 hestonWeight;        // Heston weight (scaled 1e18)\\n        uint256 egarchWeight;        // EGARCH weight (scaled 1e18)\\n        uint256 ivWeight;            // IV surface weight (scaled 1e18)\\n    }\\n\\n    // ========================================================================\\n    // Events\\n    // ========================================================================\\n\\n    event VolatilityUpdated(\\n        uint256 indexed timestamp,\\n        uint256 variance,\\n        uint256 volatility,\\n        uint256 regime,\\n        bytes32 indexed modelHash\\n    );\\n\\n    event UpdaterAdded(address indexed updater);\\n    event UpdaterRemoved(address indexed updater);\\n\\n    event AdminTransferred(address indexed oldAdmin, address indexed newAdmin);\\n\\n    event ParametersUpdated(\\n        uint256 maxDataAge,\\n        uint256 minUpdateInterval\\n    );\\n\\n    event VersionUpdated(uint256 oldVersion, uint256 newVersion);\\n\\n    // ========================================================================\\n    // Errors\\n    // ========================================================================\\n\\n    error Unauthorized();\\n    error StaleData();\\n    error InvalidVariance();\\n    error InvalidConfidence();\\n    error TooSoonToUpdate();\\n\\n    // ========================================================================\\n    // Modifiers\\n    // ========================================================================\\n\\n    modifier onlyAdmin() {\\n        if (msg.sender != admin) revert Unauthorized();\\n        _;\\n    }\\n\\n    modifier onlyUpdater() {\\n        if (!isUpdater[msg.sender]) revert Unauthorized();\\n        _;\\n    }\\n\\n    // ========================================================================\\n    // Constructor\\n    // ========================================================================\\n\\n    constructor(\\n        uint256 _maxDataAge,\\n        uint256 _minUpdateInterval,\\n        uint256 _version\\n    ) {\\n        admin = msg.sender;\\n        isUpdater[msg.sender] = true;\\n        maxDataAge = _maxDataAge;\\n        minUpdateInterval = _minUpdateInterval;\\n        version = _version;\\n        lastUpdateTime = 0;\\n    }\\n\\n    // ========================================================================\\n    // External Functions\\n    // ========================================================================\\n\\n    /**\\n     * @notice Update volatility forecast\\n     * @param data New volatility data\\n     * @param signature Signature from authorized updater\\n     */\\n    function updateVolatility(\\n        VolatilityData calldata data,\\n        bytes calldata signature\\n    ) external onlyUpdater {\\n        // Check minimum update interval\\n        if (block.timestamp < lastUpdateTime + minUpdateInterval) {\\n            revert TooSoonToUpdate();\\n        }\\n\\n        // Validate data\\n        if (data.variance == 0) revert InvalidVariance();\\n        if (data.confidence > 100) revert InvalidConfidence();\\n\\n        // Store latest data\\n        latestData = data;\\n        lastUpdateTime = block.timestamp;\\n\\n        // Add to history\\n        history.push(data);\\n\\n        emit VolatilityUpdated(\\n            data.timestamp,\\n            data.variance,\\n            data.volatility,\\n            data.regime,\\n            data.modelHash\\n        );\\n    }\\n\\n    /**\\n     * @notice Batch update with historical data\\n     * @param dataList Array of historical volatility data points\\n     */\\n    function batchUpdateVolatility(\\n        VolatilityData[] calldata dataList\\n    ) external onlyUpdater {\\n        for (uint256 i = 0; i < dataList.length; i++) {\\n            VolatilityData calldata data = dataList[i];\\n\\n            if (data.variance == 0) revert InvalidVariance();\\n            if (data.confidence > 100) revert InvalidConfidence();\\n\\n            history.push(data);\\n        }\\n\\n        // Update latest with most recent\\n        if (dataList.length > 0) {\\n            latestData = dataList[dataList.length - 1];\\n            lastUpdateTime = block.timestamp;\\n        }\\n    }\\n\\n    // ========================================================================\\n    // View Functions\\n    // ========================================================================\\n\\n    /**\\n     * @notice Get latest volatility data\\n     * @dev Reverts if data is stale\\n     */\\n    function getLatestVolatility()\\n        external\\n        view\\n        returns (VolatilityData memory)\\n    {\\n        if (block.timestamp > lastUpdateTime + maxDataAge) {\\n            revert StaleData();\\n        }\\n        return latestData;\\n    }\\n\\n    /**\\n     * @notice Get variance with staleness check\\n     * @return variance Current variance\\n     * @return isStale Whether data is stale\\n     */\\n    function getVarianceWithCheck()\\n        external\\n        view\\n        returns (uint256 variance, bool isStale)\\n    {\\n        isStale = block.timestamp > lastUpdateTime + maxDataAge;\\n        variance = latestData.variance;\\n    }\\n\\n    /**\\n     * @notice Get volatility regime\\n     * @return regime Current regime (0-3)\\n     */\\n    function getRegime() external view returns (uint256 regime) {\\n        return latestData.regime;\\n    }\\n\\n    /**\\n     * @notice Get historical data point\\n     * @param index Index in history array\\n     */\\n    function getHistoricalData(uint256 index)\\n        external\\n        view\\n        returns (VolatilityData memory)\\n    {\\n        require(index < history.length, \\\"Index out of bounds\\\");\\n        return history[index];\\n    }\\n\\n    /**\\n     * @notice Get historical data count\\n     */\\n    function getHistoryCount() external view returns (uint256) {\\n        return history.length;\\n    }\\n\\n    /**\\n     * @notice Get average variance over last N data points\\n     * @param n Number of data points to average\\n     */\\n    function getAverageVariance(uint256 n)\\n        external\\n        view\\n        returns (uint256)\\n    {\\n        uint256 count = history.length;\\n        if (count == 0) return 0;\\n\\n        uint256 startIndex = count > n ? count - n : 0;\\n        uint256 sum = 0;\\n        uint256 dataPoints = 0;\\n\\n        for (uint256 i = startIndex; i < count; i++) {\\n            sum += history[i].variance;\\n            dataPoints++;\\n        }\\n\\n        return dataPoints > 0 ? sum / dataPoints : 0;\\n    }\\n\\n    /**\\n     * @notice Check if oracle data is fresh\\n     * @return isFresh Whether data is within max age\\n     * @return ageSeconds Age of data in seconds\\n     */\\n    function isFresh()\\n        external\\n        view\\n        returns (bool isFresh, uint256 ageSeconds)\\n    {\\n        if (lastUpdateTime == 0) {\\n            return (false, type(uint256).max);\\n        }\\n\\n        ageSeconds = block.timestamp - lastUpdateTime;\\n        isFresh = ageSeconds <= maxDataAge;\\n    }\\n\\n    /**\\n     * @notice Get fusion weights used for latest forecast\\n     * @dev Calculated from individual model contributions\\n     */\\n    function getFusionWeights()\\n        external\\n        view\\n        returns (FusionWeights memory weights)\\n    {\\n        uint256 total = latestData.hestonVariance +\\n                       latestData.egarchVariance +\\n                       latestData.ivVariance;\\n\\n        if (total == 0) {\\n            return FusionWeights({\\n                hestonWeight: 333333333333333333,\\n                egarchWeight: 333333333333333333,\\n                ivWeight: 333333333333333334\\n            });\\n        }\\n\\n        weights.hestonWeight = (latestData.hestonVariance * 1e18) / total;\\n        weights.egarchWeight = (latestData.egarchVariance * 1e18) / total;\\n        weights.ivWeight = (latestData.ivVariance * 1e18) / total;\\n\\n        return weights;\\n    }\\n\\n    // ========================================================================\\n    // Admin Functions\\n    // ========================================================================\\n\\n    function addUpdater(address updater) external onlyAdmin {\\n        isUpdater[updater] = true;\\n        emit UpdaterAdded(updater);\\n    }\\n\\n    function removeUpdater(address updater) external onlyAdmin {\\n        isUpdater[updater] = false;\\n        emit UpdaterRemoved(updater);\\n    }\\n\\n    function transferAdmin(address newAdmin) external onlyAdmin {\\n        admin = newAdmin;\\n        emit AdminTransferred(admin, newAdmin);\\n    }\\n\\n    function setMaxDataAge(uint256 _maxDataAge) external onlyAdmin {\\n        maxDataAge = _maxDataAge;\\n        emit ParametersUpdated(_maxDataAge, minUpdateInterval);\\n    }\\n\\n    function setMinUpdateInterval(uint256 _minUpdateInterval) external onlyAdmin {\\n        minUpdateInterval = _minUpdateInterval;\\n        emit ParametersUpdated(maxDataAge, _minUpdateInterval);\\n    }\\n\\n    function updateVersion(uint256 newVersion) external onlyAdmin {\\n        uint256 oldVersion = version;\\n        version = newVersion;\\n        emit VersionUpdated(oldVersion, newVersion);\\n    }\\n\\n    /**\\n     * @notice Clear historical data (gas optimization)\\n     * @param keepLast Number of recent entries to keep\\n     */\\n    function clearHistory(uint256 keepLast) external onlyAdmin {\\n        uint256 total = history.length;\\n\\n        if (total <= keepLast) return;\\n\\n        // Create new array with last N entries\\n        VolatilityData[] memory newHistory = new VolatilityData[](keepLast);\\n\\n        for (uint256 i = 0; i < keepLast; i++) {\\n            newHistory[i] = history[total - keepLast + i];\\n        }\\n\\n        // Replace history (in actual implementation, would use more efficient method)\\n        delete history;\\n        for (uint256 i = 0; i < keepLast; i++) {\\n            history.push(newHistory[i]);\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0x7d03d661e6059eb688df610eca7cd038011e456680c42c2913e4806b5888a400\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x60803461009357601f61136038819003918201601f19168301916001600160401b03831184841017610098578084926060946040528339810103126100935780519060406020820151910151913360018060a01b031960005416176000553360005260016020526040600020600160ff19825416179055600d55600e556010556000600f556040516112b190816100af8239f35b600080fd5b634e487b7160e01b600052604160045260246000fdfe608060408181526004918236101561001657600080fd5b60009260e08435811c92836304b07a5e14610bb8575082630964ff2614610b98578263142bc2ae14610b1e5782631dc38ac814610aea5782631fc8bec614610aca578263248b373514610a9757826343d24a5e14610a1a5782634e14a583146109b75782634fdfb0861461097757826354fd4d50146109575782636268ceaa1461092e5782636e902b9d146108f557826375829def146108765782638fdb9d7c1461066f5782639da6947a146105ea578263a18861a3146105ca578263a7a38f0b1461051d578263a87f884e146104ba578263af7b43c21461041257508163c8f33c91146103f3578163cb23f4ad14610385578163e11f05a814610366578163ea36e80d1461033c578163f59048b514610164575063f851a4401461013a57600080fd5b34610160578160031936011261016057905490516001600160a01b039091168152602090f35b5080fd5b83833461016057366003190161016081126103385761014013610160576101443567ffffffffffffffff80821161033457366023830112156103345781850135908111610334573691016024011161016057338252600160205260ff818320541615610326576101d9600f54600e5490610ced565b4210610317576024359081156103085760643591606483116102f85784359182600255816003556044359081875584600555608435918260065560a435958660075560c4358060085560e43580600955610104359182600a5561012435998a600b5542600f55600c54600160401b8110156102e45780600161025e9201600c55610c9c565b9590956102d1578a8655600186018a9055600286018790556003860155848d018890556005850155600684015560078301556008820155600901869055815193845260208401528201527f42e33ab8e484f7ad06fad2ce011fac58bedf9ad2a622d46dd080a882326c38cb90606090a380f35b50634e487b7160e01b8c528b8d5260248cfd5b50634e487b7160e01b8c5260418d5260248cfd5b8151630936dac760e11b81528590fd5b51639881f66d60e01b81528390fd5b5163e10ceb1160e01b81529050fd5b516282b42960e81b81529050fd5b8380fd5b8280fd5b828434610363576020366003190112610363575061035c60209235610e66565b9051908152f35b80fd5b505034610160578160031936011261016057602090600d549051908152f35b905034610338576020366003190112610338578254813591906001600160a01b031633036103e6575090817ffaccb0639ff7851e0e24f3b2d9ab03cd62ffb63f5b4d90aaeff85bb078c1fa4892600d55600e5482519182526020820152a180f35b82516282b42960e81b8152fd5b505034610160578160031936011261016057602090600f549051908152f35b915092346103635780600319360112610363575061042e610d94565b5061043e600f54600d5490610ced565b42116104ac57906104a89291610452610d3d565b926002548452600354602085015254828401526005546060840152600654608084015260075460a084015260085460c084015260095490830152600a54610100830152600b546101208301525191829182610c32565b0390f35b5051636ead710b60e01b8152fd5b50905034610338576020366003190112610338578254813591906001600160a01b031633036103e65750907f89ed32ba32f29e9f670cdb73f0eb0c260af0210f942ffe75084741eabe83578991601054908060105582519182526020820152a180f35b5082843461036357602036600319011261036357823590600c54821015610363575061054b6104a891610c9c565b50918254926001810154946002820154906003830154908301546005840154906006850154926007860154946009600888015497015497519a8b9a8b9693909a9998959261012098959261014089019c8952602089015260408801526060870152608086015260a085015260c084015260e08301526101008201520152565b50505034610160578160031936011261016057602090600c549051908152f35b83828634610363576020366003190112610363575080359061060a610d94565b50600c54821015610636576104a88361062b61062585610c9c565b50610ddb565b905191829182610c32565b606490602084519162461bcd60e51b83528201526013602482015272496e646578206f7574206f6620626f756e647360681b6044820152fd5b8492503461033857602091826003193601126103345780359467ffffffffffffffff808711610872573660238801121561087257868301359081116108725760249687810190883691610140850201011161086e57338752600180875260ff84892054161561085f57875b83811061076e575050816106ec578680f35b60001982019782891161075d575096610709916101209798610d1f565b93843560025584013560035583013590556060820135600555608082013560065560a082013560075560c0820135600855810135600955610100810135600a550135600b5542600f55808280808080808680f35b634e487b7160e01b88526011855287fd5b610779818585610d1f565b88810135801561084f576060820135906064821161083f57908b9291600c805490600160401b82101561082d5787820190556107b490610c9c565b94909461081c57508235845585840155878201356002840155600383015560808101358883015560a0810135600583015560c081013560068301558881013560078301556101008101356008830155610120013560099091015561081790610d10565b6106da565b634e487b7160e01b8152808b528e90fd5b634e487b7160e01b865260418c528f86fd5b8751630936dac760e11b81528990fd5b8651639881f66d60e01b81528890fd5b505050516282b42960e81b8152fd5b8680fd5b8580fd5b84828534610338576020366003190112610338576001600160a01b038235818116939192908490036108f157845492831633036108e55750506001600160a01b03191681178255807ff8ccb027dfcd135e000e9d45e6cc2d662578a8825d4c45b5e32e0adf67e79ec68380a380f35b516282b42960e81b8152fd5b8480fd5b50505034610160578160031936011261016057606090610913610f18565b90808051928051845260208101516020850152015190820152f35b83853461036357806003193601126103635750610949610ef2565b825191151582526020820152f35b505050346101605781600319360112610160576020906010549051908152f35b5090503461033857602036600319011261033857356001600160a01b0381169081900361033857818360ff92602095526001855220541690519015158152f35b50905034610338576020366003190112610338578254813591906001600160a01b031633036103e6575090817ffaccb0639ff7851e0e24f3b2d9ab03cd62ffb63f5b4d90aaeff85bb078c1fa4892600e55600d549082519182526020820152a180f35b848285346103385760203660031901126103385781356001600160a01b0381811693918490036108f1578454163303610a8a575081835260016020528220600160ff198254161790557f23a38f89c31ff6329bf86f3863cfa2ad8fc1462c40dbf907dbbebb8f9cb237ec8280a280f35b90516282b42960e81b8152fd5b848285346103385760203660031901126103385782546001600160a01b031633036108e55750610ac7903561105a565b80f35b505050346101605781600319360112610160576020906006549051908152f35b83853461036357806003193601126103635750610b0c600f54600d5490610ced565b42116003549082519182526020820152f35b50828434610363578060031936011261036357506002546003549254600554600654600754600854600954600a54600b549851978852602088019990995260408701959095526060860193909352608085019190915260a084015260c083015260e082015261010081019290925261012082015261014090f35b50505034610160578160031936011261016057602090600e549051908152f35b93925050346103345760203660031901126103345780356001600160a01b038181169491859003610872578554163303610c2757505081835260016020528220805460ff191690557f209d819a9ec655e89f2b2b9d65c8a78879b45a8f20d1941d69c5fe6dc21bcb628280a280f35b6282b42960e81b8152fd5b919091610140810192805182526020810151602083015260408101516040830152606081015160608301526080810151608083015260a081015160a083015260c081015160c083015260e081015160e0830152610100808201519083015261012080910151910152565b600c54811015610cd757600a90600c600052027fdf6966c971051c3d54ec59162606531493a51404a002842f56009d7e5cf4a8c70190600090565b634e487b7160e01b600052603260045260246000fd5b91908201809211610cfa57565b634e487b7160e01b600052601160045260246000fd5b6000198114610cfa5760010190565b9190811015610cd757610140020190565b91908203918211610cfa57565b60405190610140820182811067ffffffffffffffff821117610d5e57604052565b634e487b7160e01b600052604160045260246000fd5b604051906060820182811067ffffffffffffffff821117610d5e57604052565b610d9c610d3d565b9060008083528060208401528060408401528060608401528060808401528060a08401528060c08401528060e084015280610100840152610120830152565b906009610de6610d3d565b928054845260018101546020850152600281015460408501526003810154606085015260048101546080850152600581015460a0850152600681015460c0850152600781015460e085015260088101546101008501520154610120830152565b8115610e50570490565b634e487b7160e01b600052601260045260246000fd5b600c54908115610eeb5760009080831115610ee557610e86915082610d30565b6000918291905b808210610eb2575060009290508115610ead57610eaa9250610e46565b90565b505090565b909192610ed9610ed3610edf926001610eca87610c9c565b50015490610ced565b94610d10565b92610d10565b90610e8d565b50610e86565b5050600090565b600f548015610f0e57610f059042610d30565b600d5481111591565b5060009060001990565b610f20610d74565b6000908181528160208201528160408201529060075460085491610f448383610ced565b610f516009548092610ced565b938415610ffe57670de0b6b3a76400009384810290808204861490151715610fea5785610f7d91610e46565b865283810290808204851490151715610fd65784610f9a91610e46565b6020860152828102928184041490151715610fc2575090610fba91610e46565b604082015290565b634e487b7160e01b81526011600452602490fd5b634e487b7160e01b83526011600452602483fd5b634e487b7160e01b84526011600452602484fd5b50505050505061100c610d74565b6704a03ce68d21555580825260208201526704a03ce68d215556604082015290565b67ffffffffffffffff8111610d5e5760051b60200190565b8051821015610cd75760209160051b010190565b600c9081549181831115611276576110718261102e565b604093601f85519281199182910116830183811067ffffffffffffffff821117610d5e5786528483526110a38561102e565b0160005b81811061125f57505060005b84811061121d5750600083558061118b575b5060005b8381106110d7575050505050565b6110e18183611046565b5190835491600160401b831015610d5e576111026001938481018755610c9c565b919091611175576101208161117095600993518555602082015190850155898101516002850155606081015160038501556080810151600485015560a0810151600585015560c0810151600685015560e0810151600785015561010081015160088501550151910155610d10565b6110c9565b634e487b7160e01b600052600060045260246000fd5b600a908082029082820403610cfa57836000527fdf6966c971051c3d54ec59162606531493a51404a002842f56009d7e5cf4a8c7908101905b8181106111d25750506110c5565b806000849255600060018201556000600282015560006003820155600060048201556000600582015560006006820155600060078201556000600882015560006009820155016111c4565b8061123f61062561123a61125a946112358a88610d30565b610ced565b610c9c565b6112498286611046565b526112548185611046565b50610d10565b6110b3565b60209061126a610d94565b828287010152016110a7565b50505056fea26469706673582212209f741771c0b14dc400dbcb7324055257d9572598c53ec9766ab71e5d6e58b55b64736f6c63430008140033",
+  "deployedBytecode": "0x608060408181526004918236101561001657600080fd5b60009260e08435811c92836304b07a5e14610bb8575082630964ff2614610b98578263142bc2ae14610b1e5782631dc38ac814610aea5782631fc8bec614610aca578263248b373514610a9757826343d24a5e14610a1a5782634e14a583146109b75782634fdfb0861461097757826354fd4d50146109575782636268ceaa1461092e5782636e902b9d146108f557826375829def146108765782638fdb9d7c1461066f5782639da6947a146105ea578263a18861a3146105ca578263a7a38f0b1461051d578263a87f884e146104ba578263af7b43c21461041257508163c8f33c91146103f3578163cb23f4ad14610385578163e11f05a814610366578163ea36e80d1461033c578163f59048b514610164575063f851a4401461013a57600080fd5b34610160578160031936011261016057905490516001600160a01b039091168152602090f35b5080fd5b83833461016057366003190161016081126103385761014013610160576101443567ffffffffffffffff80821161033457366023830112156103345781850135908111610334573691016024011161016057338252600160205260ff818320541615610326576101d9600f54600e5490610ced565b4210610317576024359081156103085760643591606483116102f85784359182600255816003556044359081875584600555608435918260065560a435958660075560c4358060085560e43580600955610104359182600a5561012435998a600b5542600f55600c54600160401b8110156102e45780600161025e9201600c55610c9c565b9590956102d1578a8655600186018a9055600286018790556003860155848d018890556005850155600684015560078301556008820155600901869055815193845260208401528201527f42e33ab8e484f7ad06fad2ce011fac58bedf9ad2a622d46dd080a882326c38cb90606090a380f35b50634e487b7160e01b8c528b8d5260248cfd5b50634e487b7160e01b8c5260418d5260248cfd5b8151630936dac760e11b81528590fd5b51639881f66d60e01b81528390fd5b5163e10ceb1160e01b81529050fd5b516282b42960e81b81529050fd5b8380fd5b8280fd5b828434610363576020366003190112610363575061035c60209235610e66565b9051908152f35b80fd5b505034610160578160031936011261016057602090600d549051908152f35b905034610338576020366003190112610338578254813591906001600160a01b031633036103e6575090817ffaccb0639ff7851e0e24f3b2d9ab03cd62ffb63f5b4d90aaeff85bb078c1fa4892600d55600e5482519182526020820152a180f35b82516282b42960e81b8152fd5b505034610160578160031936011261016057602090600f549051908152f35b915092346103635780600319360112610363575061042e610d94565b5061043e600f54600d5490610ced565b42116104ac57906104a89291610452610d3d565b926002548452600354602085015254828401526005546060840152600654608084015260075460a084015260085460c084015260095490830152600a54610100830152600b546101208301525191829182610c32565b0390f35b5051636ead710b60e01b8152fd5b50905034610338576020366003190112610338578254813591906001600160a01b031633036103e65750907f89ed32ba32f29e9f670cdb73f0eb0c260af0210f942ffe75084741eabe83578991601054908060105582519182526020820152a180f35b5082843461036357602036600319011261036357823590600c54821015610363575061054b6104a891610c9c565b50918254926001810154946002820154906003830154908301546005840154906006850154926007860154946009600888015497015497519a8b9a8b9693909a9998959261012098959261014089019c8952602089015260408801526060870152608086015260a085015260c084015260e08301526101008201520152565b50505034610160578160031936011261016057602090600c549051908152f35b83828634610363576020366003190112610363575080359061060a610d94565b50600c54821015610636576104a88361062b61062585610c9c565b50610ddb565b905191829182610c32565b606490602084519162461bcd60e51b83528201526013602482015272496e646578206f7574206f6620626f756e647360681b6044820152fd5b8492503461033857602091826003193601126103345780359467ffffffffffffffff808711610872573660238801121561087257868301359081116108725760249687810190883691610140850201011161086e57338752600180875260ff84892054161561085f57875b83811061076e575050816106ec578680f35b60001982019782891161075d575096610709916101209798610d1f565b93843560025584013560035583013590556060820135600555608082013560065560a082013560075560c0820135600855810135600955610100810135600a550135600b5542600f55808280808080808680f35b634e487b7160e01b88526011855287fd5b610779818585610d1f565b88810135801561084f576060820135906064821161083f57908b9291600c805490600160401b82101561082d5787820190556107b490610c9c565b94909461081c57508235845585840155878201356002840155600383015560808101358883015560a0810135600583015560c081013560068301558881013560078301556101008101356008830155610120013560099091015561081790610d10565b6106da565b634e487b7160e01b8152808b528e90fd5b634e487b7160e01b865260418c528f86fd5b8751630936dac760e11b81528990fd5b8651639881f66d60e01b81528890fd5b505050516282b42960e81b8152fd5b8680fd5b8580fd5b84828534610338576020366003190112610338576001600160a01b038235818116939192908490036108f157845492831633036108e55750506001600160a01b03191681178255807ff8ccb027dfcd135e000e9d45e6cc2d662578a8825d4c45b5e32e0adf67e79ec68380a380f35b516282b42960e81b8152fd5b8480fd5b50505034610160578160031936011261016057606090610913610f18565b90808051928051845260208101516020850152015190820152f35b83853461036357806003193601126103635750610949610ef2565b825191151582526020820152f35b505050346101605781600319360112610160576020906010549051908152f35b5090503461033857602036600319011261033857356001600160a01b0381169081900361033857818360ff92602095526001855220541690519015158152f35b50905034610338576020366003190112610338578254813591906001600160a01b031633036103e6575090817ffaccb0639ff7851e0e24f3b2d9ab03cd62ffb63f5b4d90aaeff85bb078c1fa4892600e55600d549082519182526020820152a180f35b848285346103385760203660031901126103385781356001600160a01b0381811693918490036108f1578454163303610a8a575081835260016020528220600160ff198254161790557f23a38f89c31ff6329bf86f3863cfa2ad8fc1462c40dbf907dbbebb8f9cb237ec8280a280f35b90516282b42960e81b8152fd5b848285346103385760203660031901126103385782546001600160a01b031633036108e55750610ac7903561105a565b80f35b505050346101605781600319360112610160576020906006549051908152f35b83853461036357806003193601126103635750610b0c600f54600d5490610ced565b42116003549082519182526020820152f35b50828434610363578060031936011261036357506002546003549254600554600654600754600854600954600a54600b549851978852602088019990995260408701959095526060860193909352608085019190915260a084015260c083015260e082015261010081019290925261012082015261014090f35b50505034610160578160031936011261016057602090600e549051908152f35b93925050346103345760203660031901126103345780356001600160a01b038181169491859003610872578554163303610c2757505081835260016020528220805460ff191690557f209d819a9ec655e89f2b2b9d65c8a78879b45a8f20d1941d69c5fe6dc21bcb628280a280f35b6282b42960e81b8152fd5b919091610140810192805182526020810151602083015260408101516040830152606081015160608301526080810151608083015260a081015160a083015260c081015160c083015260e081015160e0830152610100808201519083015261012080910151910152565b600c54811015610cd757600a90600c600052027fdf6966c971051c3d54ec59162606531493a51404a002842f56009d7e5cf4a8c70190600090565b634e487b7160e01b600052603260045260246000fd5b91908201809211610cfa57565b634e487b7160e01b600052601160045260246000fd5b6000198114610cfa5760010190565b9190811015610cd757610140020190565b91908203918211610cfa57565b60405190610140820182811067ffffffffffffffff821117610d5e57604052565b634e487b7160e01b600052604160045260246000fd5b604051906060820182811067ffffffffffffffff821117610d5e57604052565b610d9c610d3d565b9060008083528060208401528060408401528060608401528060808401528060a08401528060c08401528060e084015280610100840152610120830152565b906009610de6610d3d565b928054845260018101546020850152600281015460408501526003810154606085015260048101546080850152600581015460a0850152600681015460c0850152600781015460e085015260088101546101008501520154610120830152565b8115610e50570490565b634e487b7160e01b600052601260045260246000fd5b600c54908115610eeb5760009080831115610ee557610e86915082610d30565b6000918291905b808210610eb2575060009290508115610ead57610eaa9250610e46565b90565b505090565b909192610ed9610ed3610edf926001610eca87610c9c565b50015490610ced565b94610d10565b92610d10565b90610e8d565b50610e86565b5050600090565b600f548015610f0e57610f059042610d30565b600d5481111591565b5060009060001990565b610f20610d74565b6000908181528160208201528160408201529060075460085491610f448383610ced565b610f516009548092610ced565b938415610ffe57670de0b6b3a76400009384810290808204861490151715610fea5785610f7d91610e46565b865283810290808204851490151715610fd65784610f9a91610e46565b6020860152828102928184041490151715610fc2575090610fba91610e46565b604082015290565b634e487b7160e01b81526011600452602490fd5b634e487b7160e01b83526011600452602483fd5b634e487b7160e01b84526011600452602484fd5b50505050505061100c610d74565b6704a03ce68d21555580825260208201526704a03ce68d215556604082015290565b67ffffffffffffffff8111610d5e5760051b60200190565b8051821015610cd75760209160051b010190565b600c9081549181831115611276576110718261102e565b604093601f85519281199182910116830183811067ffffffffffffffff821117610d5e5786528483526110a38561102e565b0160005b81811061125f57505060005b84811061121d5750600083558061118b575b5060005b8381106110d7575050505050565b6110e18183611046565b5190835491600160401b831015610d5e576111026001938481018755610c9c565b919091611175576101208161117095600993518555602082015190850155898101516002850155606081015160038501556080810151600485015560a0810151600585015560c0810151600685015560e0810151600785015561010081015160088501550151910155610d10565b6110c9565b634e487b7160e01b600052600060045260246000fd5b600a908082029082820403610cfa57836000527fdf6966c971051c3d54ec59162606531493a51404a002842f56009d7e5cf4a8c7908101905b8181106111d25750506110c5565b806000849255600060018201556000600282015560006003820155600060048201556000600582015560006006820155600060078201556000600882015560006009820155016111c4565b8061123f61062561123a61125a946112358a88610d30565b610ced565b610c9c565b6112498286611046565b526112548185611046565b50610d10565b6110b3565b60209061126a610d94565b828287010152016110a7565b50505056fea26469706673582212209f741771c0b14dc400dbcb7324055257d9572598c53ec9766ab71e5d6e58b55b64736f6c63430008140033",
+  "devdoc": {
+    "details": "Provides time-stamped volatility data for on-chain consumption",
+    "kind": "dev",
+    "methods": {
+      "batchUpdateVolatility((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,bytes32)[])": {
+        "params": {
+          "dataList": "Array of historical volatility data points"
+        }
+      },
+      "clearHistory(uint256)": {
+        "params": {
+          "keepLast": "Number of recent entries to keep"
+        }
+      },
+      "getAverageVariance(uint256)": {
+        "params": {
+          "n": "Number of data points to average"
+        }
+      },
+      "getFusionWeights()": {
+        "details": "Calculated from individual model contributions"
+      },
+      "getHistoricalData(uint256)": {
+        "params": {
+          "index": "Index in history array"
+        }
+      },
+      "getLatestVolatility()": {
+        "details": "Reverts if data is stale"
+      },
+      "getRegime()": {
+        "returns": {
+          "regime": "Current regime (0-3)"
+        }
+      },
+      "getVarianceWithCheck()": {
+        "returns": {
+          "isStale": "Whether data is stale",
+          "variance": "Current variance"
+        }
+      },
+      "isFresh()": {
+        "returns": {
+          "ageSeconds": "Age of data in seconds",
+          "isFresh": "Whether data is within max age"
+        }
+      },
+      "updateVolatility((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,bytes32),bytes)": {
+        "params": {
+          "data": "New volatility data",
+          "signature": "Signature from authorized updater"
+        }
+      }
+    },
+    "title": "VolatilityOracle",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {
+      "admin()": {
+        "notice": "Oracle admin"
+      },
+      "batchUpdateVolatility((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,bytes32)[])": {
+        "notice": "Batch update with historical data"
+      },
+      "clearHistory(uint256)": {
+        "notice": "Clear historical data (gas optimization)"
+      },
+      "getAverageVariance(uint256)": {
+        "notice": "Get average variance over last N data points"
+      },
+      "getFusionWeights()": {
+        "notice": "Get fusion weights used for latest forecast"
+      },
+      "getHistoricalData(uint256)": {
+        "notice": "Get historical data point"
+      },
+      "getHistoryCount()": {
+        "notice": "Get historical data count"
+      },
+      "getLatestVolatility()": {
+        "notice": "Get latest volatility data"
+      },
+      "getRegime()": {
+        "notice": "Get volatility regime"
+      },
+      "getVarianceWithCheck()": {
+        "notice": "Get variance with staleness check"
+      },
+      "history(uint256)": {
+        "notice": "Historical data storage"
+      },
+      "isFresh()": {
+        "notice": "Check if oracle data is fresh"
+      },
+      "isUpdater(address)": {
+        "notice": "Authorized updater addresses"
+      },
+      "lastUpdateTime()": {
+        "notice": "Last update timestamp"
+      },
+      "latestData()": {
+        "notice": "Latest volatility data"
+      },
+      "maxDataAge()": {
+        "notice": "Maximum age of data before considered stale"
+      },
+      "minUpdateInterval()": {
+        "notice": "Minimum update interval"
+      },
+      "updateVolatility((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,bytes32),bytes)": {
+        "notice": "Update volatility forecast"
+      },
+      "version()": {
+        "notice": "Oracle version for compatibility tracking"
+      }
+    },
+    "notice": "Stores and validates volatility forecasts from off-chain models",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 2442,
+        "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+        "label": "admin",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 2447,
+        "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+        "label": "isUpdater",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_mapping(t_address,t_bool)"
+      },
+      {
+        "astId": 2451,
+        "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+        "label": "latestData",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_struct(VolatilityData)2489_storage"
+      },
+      {
+        "astId": 2456,
+        "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+        "label": "history",
+        "offset": 0,
+        "slot": "12",
+        "type": "t_array(t_struct(VolatilityData)2489_storage)dyn_storage"
+      },
+      {
+        "astId": 2459,
+        "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+        "label": "maxDataAge",
+        "offset": 0,
+        "slot": "13",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 2462,
+        "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+        "label": "minUpdateInterval",
+        "offset": 0,
+        "slot": "14",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 2465,
+        "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+        "label": "lastUpdateTime",
+        "offset": 0,
+        "slot": "15",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 2468,
+        "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+        "label": "version",
+        "offset": 0,
+        "slot": "16",
+        "type": "t_uint256"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_array(t_struct(VolatilityData)2489_storage)dyn_storage": {
+        "base": "t_struct(VolatilityData)2489_storage",
+        "encoding": "dynamic_array",
+        "label": "struct VolatilityOracle.VolatilityData[]",
+        "numberOfBytes": "32"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_bytes32": {
+        "encoding": "inplace",
+        "label": "bytes32",
+        "numberOfBytes": "32"
+      },
+      "t_mapping(t_address,t_bool)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => bool)",
+        "numberOfBytes": "32",
+        "value": "t_bool"
+      },
+      "t_struct(VolatilityData)2489_storage": {
+        "encoding": "inplace",
+        "label": "struct VolatilityOracle.VolatilityData",
+        "members": [
+          {
+            "astId": 2470,
+            "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+            "label": "timestamp",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 2472,
+            "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+            "label": "variance",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 2474,
+            "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+            "label": "volatility",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 2476,
+            "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+            "label": "confidence",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 2478,
+            "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+            "label": "regime",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 2480,
+            "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+            "label": "hestonVariance",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 2482,
+            "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+            "label": "egarchVariance",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 2484,
+            "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+            "label": "ivVariance",
+            "offset": 0,
+            "slot": "7",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 2486,
+            "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+            "label": "ethPrice",
+            "offset": 0,
+            "slot": "8",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 2488,
+            "contract": "contracts/VolatilityOracle.sol:VolatilityOracle",
+            "label": "modelHash",
+            "offset": 0,
+            "slot": "9",
+            "type": "t_bytes32"
+          }
+        ],
+        "numberOfBytes": "320"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}

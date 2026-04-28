@@ -1,0 +1,874 @@
+{
+  "address": "0x66afC814867801A3D33057545b97Cd61F2ACc4E9",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_minRevealDelay",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_maxRevealDelay",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "AlreadyRevealed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "CommitmentExpired",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidCommitment",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidReveal",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidSignature",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TooEarlyToReveal",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TooLateToReveal",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "Unauthorized",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "commitmentHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "committer",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "revealBlock",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "revealDeadline",
+          "type": "uint256"
+        }
+      ],
+      "name": "Committed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "commitmentHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "success",
+          "type": "bool"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes",
+          "name": "result",
+          "type": "bytes"
+        }
+      ],
+      "name": "Executed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "minRevealDelay",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "maxRevealDelay",
+          "type": "uint256"
+        }
+      ],
+      "name": "ParametersUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "commitmentHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "revealer",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes",
+          "name": "signalData",
+          "type": "bytes"
+        }
+      ],
+      "name": "Revealed",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "admin",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "commitmentHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "canReveal",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "canRevealNow",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "blocksUntilReveal",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "commitmentHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "revealDelay",
+          "type": "uint256"
+        }
+      ],
+      "name": "commit",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "targetToken",
+              "type": "address"
+            },
+            {
+              "internalType": "bool",
+              "name": "isBuy",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint256",
+              "name": "quantity",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "minPrice",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxPrice",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "deadline",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct CommitReveal.SignalParams",
+          "name": "params",
+          "type": "tuple"
+        },
+        {
+          "internalType": "bytes",
+          "name": "executionData",
+          "type": "bytes"
+        }
+      ],
+      "name": "commitAndExecute",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "success",
+          "type": "bool"
+        },
+        {
+          "internalType": "bytes",
+          "name": "result",
+          "type": "bytes"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "commitments",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "committer",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "commitBlock",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "revealDeadline",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "revealed",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes",
+          "name": "signalData",
+          "type": "bytes"
+        },
+        {
+          "internalType": "uint256",
+          "name": "nonceValue",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "secret",
+          "type": "bytes32"
+        }
+      ],
+      "name": "createCommitmentHash",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "commitmentHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes",
+          "name": "executionData",
+          "type": "bytes"
+        }
+      ],
+      "name": "execute",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "success",
+          "type": "bool"
+        },
+        {
+          "internalType": "bytes",
+          "name": "result",
+          "type": "bytes"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "commitmentHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getCommitment",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "committer",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "commitBlock",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "revealDeadline",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "revealed",
+              "type": "bool"
+            }
+          ],
+          "internalType": "struct CommitReveal.Commitment",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "commitmentHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getRevealedSignal",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "revealer",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "revealBlock",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes",
+              "name": "signalData",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bool",
+              "name": "executed",
+              "type": "bool"
+            }
+          ],
+          "internalType": "struct CommitReveal.RevealedSignal",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxRevealDelay",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "minRevealDelay",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "nonce",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes",
+          "name": "signalData",
+          "type": "bytes"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "secret",
+          "type": "bytes32"
+        }
+      ],
+      "name": "reveal",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "revealedSignals",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "revealer",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "revealBlock",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes",
+          "name": "signalData",
+          "type": "bytes"
+        },
+        {
+          "internalType": "bool",
+          "name": "executed",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_minRevealDelay",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_maxRevealDelay",
+          "type": "uint256"
+        }
+      ],
+      "name": "setRevealDelays",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "usedCommitments",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x83d5f1088c2cd5720f0c609e76b3c58e1d7dd41da00ccb2846d5c241c1e8becb",
+  "receipt": {
+    "to": null,
+    "from": "0x5038d5Ad678b12F4B1824B8299F7f69d397cc039",
+    "contractAddress": "0x66afC814867801A3D33057545b97Cd61F2ACc4E9",
+    "transactionIndex": 184,
+    "gasUsed": "1191075",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0xeb499217f195ce38a117eb3dd8644ed89af1608c1081dcf56a604ff4e7ebd3af",
+    "transactionHash": "0x83d5f1088c2cd5720f0c609e76b3c58e1d7dd41da00ccb2846d5c241c1e8becb",
+    "logs": [],
+    "blockNumber": 10712199,
+    "cumulativeGasUsed": "30856991",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    3,
+    100
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "d3e924cfe18277cd1a075aa00e7db1bd",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_minRevealDelay\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"_maxRevealDelay\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"AlreadyRevealed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"CommitmentExpired\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidCommitment\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidReveal\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidSignature\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"TooEarlyToReveal\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"TooLateToReveal\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"Unauthorized\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"commitmentHash\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"committer\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"revealBlock\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"revealDeadline\",\"type\":\"uint256\"}],\"name\":\"Committed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"commitmentHash\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"success\",\"type\":\"bool\"},{\"indexed\":false,\"internalType\":\"bytes\",\"name\":\"result\",\"type\":\"bytes\"}],\"name\":\"Executed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"minRevealDelay\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"maxRevealDelay\",\"type\":\"uint256\"}],\"name\":\"ParametersUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"commitmentHash\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"revealer\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"bytes\",\"name\":\"signalData\",\"type\":\"bytes\"}],\"name\":\"Revealed\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"admin\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"commitmentHash\",\"type\":\"bytes32\"}],\"name\":\"canReveal\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"canRevealNow\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"blocksUntilReveal\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"commitmentHash\",\"type\":\"bytes32\"},{\"internalType\":\"uint256\",\"name\":\"revealDelay\",\"type\":\"uint256\"}],\"name\":\"commit\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"address\",\"name\":\"targetToken\",\"type\":\"address\"},{\"internalType\":\"bool\",\"name\":\"isBuy\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"quantity\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"minPrice\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxPrice\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"deadline\",\"type\":\"uint256\"}],\"internalType\":\"struct CommitReveal.SignalParams\",\"name\":\"params\",\"type\":\"tuple\"},{\"internalType\":\"bytes\",\"name\":\"executionData\",\"type\":\"bytes\"}],\"name\":\"commitAndExecute\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"success\",\"type\":\"bool\"},{\"internalType\":\"bytes\",\"name\":\"result\",\"type\":\"bytes\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"commitments\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"committer\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"commitBlock\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"revealDeadline\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"revealed\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes\",\"name\":\"signalData\",\"type\":\"bytes\"},{\"internalType\":\"uint256\",\"name\":\"nonceValue\",\"type\":\"uint256\"},{\"internalType\":\"bytes32\",\"name\":\"secret\",\"type\":\"bytes32\"}],\"name\":\"createCommitmentHash\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"commitmentHash\",\"type\":\"bytes32\"},{\"internalType\":\"bytes\",\"name\":\"executionData\",\"type\":\"bytes\"}],\"name\":\"execute\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"success\",\"type\":\"bool\"},{\"internalType\":\"bytes\",\"name\":\"result\",\"type\":\"bytes\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"commitmentHash\",\"type\":\"bytes32\"}],\"name\":\"getCommitment\",\"outputs\":[{\"components\":[{\"internalType\":\"address\",\"name\":\"committer\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"commitBlock\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"revealDeadline\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"revealed\",\"type\":\"bool\"}],\"internalType\":\"struct CommitReveal.Commitment\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"commitmentHash\",\"type\":\"bytes32\"}],\"name\":\"getRevealedSignal\",\"outputs\":[{\"components\":[{\"internalType\":\"address\",\"name\":\"revealer\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"revealBlock\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"signalData\",\"type\":\"bytes\"},{\"internalType\":\"bool\",\"name\":\"executed\",\"type\":\"bool\"}],\"internalType\":\"struct CommitReveal.RevealedSignal\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"maxRevealDelay\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"minRevealDelay\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"nonce\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes\",\"name\":\"signalData\",\"type\":\"bytes\"},{\"internalType\":\"bytes32\",\"name\":\"secret\",\"type\":\"bytes32\"}],\"name\":\"reveal\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"revealedSignals\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"revealer\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"revealBlock\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"signalData\",\"type\":\"bytes\"},{\"internalType\":\"bool\",\"name\":\"executed\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_minRevealDelay\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"_maxRevealDelay\",\"type\":\"uint256\"}],\"name\":\"setRevealDelays\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"usedCommitments\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Allows traders to commit to a signal before revealing it\",\"kind\":\"dev\",\"methods\":{\"commit(bytes32,uint256)\":{\"params\":{\"commitmentHash\":\"Hash of (signalData || nonce || secret)\",\"revealDelay\":\"Number of blocks to wait before reveal\"}},\"commitAndExecute((address,bool,uint256,uint256,uint256,uint256),bytes)\":{\"details\":\"Only use when speed is more important than MEV protection\"},\"createCommitmentHash(bytes,uint256,bytes32)\":{\"details\":\"Helper for frontends\"},\"execute(bytes32,bytes)\":{\"params\":{\"commitmentHash\":\"The commitment hash\",\"executionData\":\"Additional execution parameters\"}},\"reveal(bytes,bytes32)\":{\"params\":{\"secret\":\"The secret used in commitment\",\"signalData\":\"The actual signal data\"}}},\"title\":\"CommitReveal\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"admin()\":{\"notice\":\"Contract admin\"},\"canReveal(bytes32)\":{\"notice\":\"Check if commitment can be revealed now\"},\"commit(bytes32,uint256)\":{\"notice\":\"Commit to a signal without revealing it\"},\"commitAndExecute((address,bool,uint256,uint256,uint256,uint256),bytes)\":{\"notice\":\"Commit and execute in one transaction (less MEV protection)\"},\"commitments(bytes32)\":{\"notice\":\"Commitment storage\"},\"createCommitmentHash(bytes,uint256,bytes32)\":{\"notice\":\"Create commitment hash off-chain\"},\"execute(bytes32,bytes)\":{\"notice\":\"Execute a revealed signal\"},\"getCommitment(bytes32)\":{\"notice\":\"Get commitment details\"},\"getRevealedSignal(bytes32)\":{\"notice\":\"Get revealed signal details\"},\"maxRevealDelay()\":{\"notice\":\"Maximum time to reveal after commit (blocks)\"},\"minRevealDelay()\":{\"notice\":\"Minimum time between commit and reveal (blocks)\"},\"nonce()\":{\"notice\":\"Commitment nonce\"},\"reveal(bytes,bytes32)\":{\"notice\":\"Reveal a previously committed signal\"},\"revealedSignals(bytes32)\":{\"notice\":\"Revealed signals\"},\"usedCommitments(bytes32)\":{\"notice\":\"Used commitment hashes (prevent replay)\"}},\"notice\":\"Commit-reveal scheme for MEV-resistant signal execution\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/CommitReveal.sol\":\"CommitReveal\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"contracts/CommitReveal.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.20;\\n\\n/**\\n * @title CommitReveal\\n * @notice Commit-reveal scheme for MEV-resistant signal execution\\n * @dev Allows traders to commit to a signal before revealing it\\n */\\ncontract CommitReveal {\\n    // ========================================================================\\n    // State Variables\\n    // ========================================================================\\n\\n    /// @notice Contract admin\\n    address public admin;\\n\\n    /// @notice Minimum time between commit and reveal (blocks)\\n    uint256 public minRevealDelay;\\n\\n    /// @notice Maximum time to reveal after commit (blocks)\\n    uint256 public maxRevealDelay;\\n\\n    /// @notice Commitment nonce\\n    uint256 public nonce;\\n\\n    /// @notice Commitment storage\\n    mapping(bytes32 => Commitment) public commitments;\\n\\n    /// @notice Revealed signals\\n    mapping(bytes32 => RevealedSignal) public revealedSignals;\\n\\n    /// @notice Used commitment hashes (prevent replay)\\n    mapping(bytes32 => bool) public usedCommitments;\\n\\n    // ========================================================================\\n    // Structs\\n    // ========================================================================\\n\\n    struct Commitment {\\n        address committer;      // Who made the commitment\\n        uint256 commitBlock;    // Block number of commitment\\n        uint256 revealDeadline; // Block deadline for reveal\\n        bool revealed;          // Whether commitment was revealed\\n    }\\n\\n    struct RevealedSignal {\\n        address revealer;       // Who revealed the signal\\n        uint256 revealBlock;    // Block number of reveal\\n        bytes signalData;       // The actual signal data\\n        bool executed;          // Whether signal was executed\\n    }\\n\\n    struct SignalParams {\\n        address targetToken;    // Token to trade\\n        bool isBuy;             // True for buy, false for sell\\n        uint256 quantity;       // Quantity to trade\\n        uint256 minPrice;       // Minimum price for buy / max for sell\\n        uint256 maxPrice;       // Maximum price for buy / min for sell\\n        uint256 deadline;       // Execution deadline\\n    }\\n\\n    // ========================================================================\\n    // Events\\n    // ========================================================================\\n\\n    event Committed(\\n        bytes32 indexed commitmentHash,\\n        address indexed committer,\\n        uint256 revealBlock,\\n        uint256 revealDeadline\\n    );\\n\\n    event Revealed(\\n        bytes32 indexed commitmentHash,\\n        address indexed revealer,\\n        bytes signalData\\n    );\\n\\n    event Executed(\\n        bytes32 indexed commitmentHash,\\n        bool success,\\n        bytes result\\n    );\\n\\n    event ParametersUpdated(\\n        uint256 minRevealDelay,\\n        uint256 maxRevealDelay\\n    );\\n\\n    // ========================================================================\\n    // Errors\\n    // ========================================================================\\n\\n    error Unauthorized();\\n    error InvalidCommitment();\\n    error TooEarlyToReveal();\\n    error TooLateToReveal();\\n    error InvalidReveal();\\n    error AlreadyRevealed();\\n    error CommitmentExpired();\\n    error InvalidSignature();\\n\\n    // ========================================================================\\n    // Modifiers\\n    // ========================================================================\\n\\n    modifier onlyAdmin() {\\n        if (msg.sender != admin) revert Unauthorized();\\n        _;\\n    }\\n\\n    // ========================================================================\\n    // Constructor\\n    // ========================================================================\\n\\n    constructor(\\n        uint256 _minRevealDelay,\\n        uint256 _maxRevealDelay\\n    ) {\\n        admin = msg.sender;\\n        minRevealDelay = _minRevealDelay;\\n        maxRevealDelay = _maxRevealDelay;\\n        nonce = 0;\\n    }\\n\\n    // ========================================================================\\n    // External Functions\\n    // ========================================================================\\n\\n    /**\\n     * @notice Commit to a signal without revealing it\\n     * @param commitmentHash Hash of (signalData || nonce || secret)\\n     * @param revealDelay Number of blocks to wait before reveal\\n     */\\n    function commit(\\n        bytes32 commitmentHash,\\n        uint256 revealDelay\\n    ) external {\\n        // Validate reveal delay\\n        if (revealDelay < minRevealDelay) revert InvalidCommitment();\\n        if (revealDelay > maxRevealDelay) revert InvalidCommitment();\\n\\n        // Check commitment not already used\\n        if (usedCommitments[commitmentHash]) revert InvalidCommitment();\\n\\n        uint256 currentBlock = block.number;\\n        uint256 deadline = currentBlock + revealDelay;\\n\\n        // Store commitment\\n        commitments[commitmentHash] = Commitment({\\n            committer: msg.sender,\\n            commitBlock: currentBlock,\\n            revealDeadline: deadline,\\n            revealed: false\\n        });\\n\\n        // Increment nonce\\n        nonce++;\\n\\n        emit Committed(\\n            commitmentHash,\\n            msg.sender,\\n            currentBlock + minRevealDelay,\\n            deadline\\n        );\\n    }\\n\\n    /**\\n     * @notice Reveal a previously committed signal\\n     * @param signalData The actual signal data\\n     * @param secret The secret used in commitment\\n     */\\n    function reveal(\\n        bytes calldata signalData,\\n        bytes32 secret\\n    ) external {\\n        // Recreate commitment hash\\n        bytes32 commitmentHash = keccak256(\\n            abi.encodePacked(signalData, nonce - 1, secret)\\n        );\\n\\n        Commitment storage commitment = commitments[commitmentHash];\\n\\n        // Validate commitment exists\\n        if (commitment.committer == address(0)) revert InvalidReveal();\\n        if (commitment.revealed) revert AlreadyRevealed();\\n\\n        // Check timing\\n        if (block.number < commitment.commitBlock + minRevealDelay) {\\n            revert TooEarlyToReveal();\\n        }\\n        if (block.number > commitment.revealDeadline) {\\n            revert TooLateToReveal();\\n        }\\n\\n        // Verify committer (optional - could allow anyone to reveal)\\n        // if (msg.sender != commitment.committer) revert Unauthorized();\\n\\n        // Mark as revealed\\n        commitment.revealed = true;\\n        usedCommitments[commitmentHash] = true;\\n\\n        // Store revealed signal\\n        revealedSignals[commitmentHash] = RevealedSignal({\\n            revealer: msg.sender,\\n            revealBlock: block.number,\\n            signalData: signalData,\\n            executed: false\\n        });\\n\\n        emit Revealed(commitmentHash, msg.sender, signalData);\\n    }\\n\\n    /**\\n     * @notice Execute a revealed signal\\n     * @param commitmentHash The commitment hash\\n     * @param executionData Additional execution parameters\\n     */\\n    function execute(\\n        bytes32 commitmentHash,\\n        bytes calldata executionData\\n    ) external returns (bool success, bytes memory result) {\\n        RevealedSignal storage signal = revealedSignals[commitmentHash];\\n\\n        // Validate signal exists and not executed\\n        if (signal.revealBlock == 0) revert InvalidReveal();\\n        if (signal.executed) revert InvalidReveal();\\n\\n        // Mark as executed\\n        signal.executed = true;\\n\\n        // Decode signal data\\n        SignalParams memory params = abi.decode(signal.signalData, (SignalParams));\\n\\n        // Check deadline\\n        if (block.timestamp > params.deadline) {\\n            emit Executed(commitmentHash, false, abi.encode(\\\"Deadline exceeded\\\"));\\n            return (false, abi.encode(\\\"Deadline exceeded\\\"));\\n        }\\n\\n        // Execute trade (this would interface with actual DEX/executor)\\n        (success, result) = _executeTrade(params, executionData);\\n\\n        emit Executed(commitmentHash, success, result);\\n    }\\n\\n    /**\\n     * @notice Commit and execute in one transaction (less MEV protection)\\n     * @dev Only use when speed is more important than MEV protection\\n     */\\n    function commitAndExecute(\\n        SignalParams calldata params,\\n        bytes calldata executionData\\n    ) external returns (bool success, bytes memory result) {\\n        // Encode signal data\\n        bytes memory signalData = abi.encode(params);\\n\\n        // Create commitment with empty secret (no protection)\\n        bytes32 commitmentHash = keccak256(\\n            abi.encodePacked(signalData, nonce, bytes32(0))\\n        );\\n\\n        // Store commitment (immediately revealed)\\n        commitments[commitmentHash] = Commitment({\\n            committer: msg.sender,\\n            commitBlock: block.number,\\n            revealDeadline: block.number,\\n            revealed: true\\n        });\\n\\n        revealedSignals[commitmentHash] = RevealedSignal({\\n            revealer: msg.sender,\\n            revealBlock: block.number,\\n            signalData: signalData,\\n            executed: false\\n        });\\n\\n        nonce++;\\n\\n        emit Committed(commitmentHash, msg.sender, block.number, block.number);\\n        emit Revealed(commitmentHash, msg.sender, signalData);\\n\\n        // Execute immediately\\n        (success, result) = _executeTrade(params, executionData);\\n\\n        revealedSignals[commitmentHash].executed = true;\\n\\n        emit Executed(commitmentHash, success, result);\\n    }\\n\\n    // ========================================================================\\n    // View Functions\\n    // ========================================================================\\n\\n    /**\\n     * @notice Get commitment details\\n     */\\n    function getCommitment(\\n        bytes32 commitmentHash\\n    ) external view returns (Commitment memory) {\\n        return commitments[commitmentHash];\\n    }\\n\\n    /**\\n     * @notice Get revealed signal details\\n     */\\n    function getRevealedSignal(\\n        bytes32 commitmentHash\\n    ) external view returns (RevealedSignal memory) {\\n        return revealedSignals[commitmentHash];\\n    }\\n\\n    /**\\n     * @notice Check if commitment can be revealed now\\n     */\\n    function canReveal(\\n        bytes32 commitmentHash\\n    ) external view returns (bool canRevealNow, uint256 blocksUntilReveal) {\\n        Commitment memory commitment = commitments[commitmentHash];\\n\\n        if (commitment.committer == address(0)) {\\n            return (false, 0);\\n        }\\n\\n        if (commitment.revealed) {\\n            return (false, 0);\\n        }\\n\\n        uint256 currentBlock = block.number;\\n        uint256 revealBlock = commitment.commitBlock + minRevealDelay;\\n\\n        if (currentBlock < revealBlock) {\\n            return (false, revealBlock - currentBlock);\\n        }\\n\\n        if (currentBlock > commitment.revealDeadline) {\\n            return (false, 0);\\n        }\\n\\n        return (true, 0);\\n    }\\n\\n    // ========================================================================\\n    // Admin Functions\\n    // ========================================================================\\n\\n    function setRevealDelays(\\n        uint256 _minRevealDelay,\\n        uint256 _maxRevealDelay\\n    ) external onlyAdmin {\\n        minRevealDelay = _minRevealDelay;\\n        maxRevealDelay = _maxRevealDelay;\\n        emit ParametersUpdated(_minRevealDelay, _maxRevealDelay);\\n    }\\n\\n    // ========================================================================\\n    // Internal Functions\\n    // ========================================================================\\n\\n    function _executeTrade(\\n        SignalParams memory params,\\n        bytes calldata executionData\\n    ) internal returns (bool success, bytes memory result) {\\n        // This would interface with actual DEX/executor contract\\n        // Placeholder implementation\\n\\n        // In production, this would:\\n        // 1. Call SqueethArbExecutor\\n        // 2. Execute trade on DEX\\n        // 3. Handle slippage and reverts\\n        // 4. Return execution result\\n\\n        return (true, abi.encode(\\\"Executed\\\"));\\n    }\\n\\n    /**\\n     * @notice Create commitment hash off-chain\\n     * @dev Helper for frontends\\n     */\\n    function createCommitmentHash(\\n        bytes calldata signalData,\\n        uint256 nonceValue,\\n        bytes32 secret\\n    ) external pure returns (bytes32) {\\n        return keccak256(abi.encodePacked(signalData, nonceValue, secret));\\n    }\\n}\\n\",\"keccak256\":\"0x471a755bcdaef40a31bdfd12c7c228f69f9786a60b65b7eabe4b8100ea11bd47\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x60803461007357601f6113d938819003918201601f19168301916001600160401b0383118484101761007857808492604094855283398101031261007357805160209190910151600080546001600160a01b0319163317815560019290925560025560035560405161134a908161008f8239f35b600080fd5b634e487b7160e01b600052604160045260246000fdfe608080604052600436101561001357600080fd5b60003560e01c9081632e4596ad14610d6b57508063334c754b14610cf55780634479ec0f14610c885780637795820c14610be5578063839df94514610b8a5780638874a2cd146107425780639140203914610711578063affed0e0146106f3578063b71ba9ce146106d5578063e900ead8146105b4578063e9ae5c5314610553578063ea22da6514610535578063ed18658214610509578063efb1af9114610496578063f851a4401461046d5763fa7fe7a0146100cf57600080fd5b3461040a57604036600319011261040a5767ffffffffffffffff60043581811161040a57610101903690600401610e7a565b6003549091600019820191821161045757604051918261012b602082019260243590878686611019565b039261013f601f1994858101835282610f35565b51902091826000526004602052604060002060018060a01b03908181541615610445576003810180549160ff831661043357610182600182015460015490610ffd565b43106104215760020154431161040f57600160ff198093161790558460005260066020526001604060002091825416179055604051906101c182610efd565b338252602082014381528787116103f457604051906101e8602086601f8b01160183610f35565b878252368887011161040a57878660208401376000602089840101526040840191825260608401926000845287600052600560205260406000209451166001600160601b0360a01b855416178455516001840155519687519081116103f4576102546002840154610ec3565b97601f89116103a9575b87985060009795969750602090601f831160011461030f5760409593836102db947ffeebd37450dfc3563333a774bbb7a93af3cac48fbdae2340426a40f9c5df23479a9794600394600092610304575b50508160011b9160001990851b1c19161760028401555b51151591019060ff801983541691151516179055565b825193849260208452816020850152848401376000838884010152601f339701168101030190a3005b0151905038806102ae565b90858316916002860160005260206000209260005b81811061038e5750847ffeebd37450dfc3563333a774bbb7a93af3cac48fbdae2340426a40f9c5df23479a979460039460409a98946102db9860019510610376575b505050811b0160028401556102c5565b015160001983871b60f8161c19169055388080610366565b8284015185558c995060019094019360209384019301610324565b600284016000526020600020601f830160051c810199602084106103ea575b601f0160051c01985b8981106103de575061025e565b600081556001016103d1565b90995089906103c8565b634e487b7160e01b600052604160045260246000fd5b600080fd5b60405163207e4acb60e11b8152600490fd5b604051635ef6c0c760e01b8152600490fd5b60405163a89ac15160e01b8152600490fd5b604051639ea6d12760e01b8152600490fd5b634e487b7160e01b600052601160045260246000fd5b3461040a57600036600319011261040a576000546040516001600160a01b039091168152602090f35b3461040a57602036600319011261040a576004356000526005602052604060002060018060a01b038154166001820154916104fd60ff60036104da60028501610f57565b930154169160405194859485526020850152608060408501526080840190610e55565b90151560608301520390f35b3461040a57602036600319011261040a576040610527600435611264565b825191151582526020820152f35b3461040a57600036600319011261040a576020600254604051908152f35b3461040a57604036600319011261040a5760243567ffffffffffffffff811161040a57610584903690600401610e7a565b505061059160043561102e565b906105b060405192839215158352604060208401526040830190610e55565b0390f35b3461040a57604036600319011261040a5760043560243560015481106106c35760025481116106c35781600052600660205260ff604060002054166106c3576105fd9043610ffd565b9061067560405161060d81610efd565b3381526003602082014381526040830186815260608401916000835286600052600460205260406000209460018060a01b039051166001600160601b0360a01b86541617855551600185015551600284015551151591019060ff801983541691151516179055565b61068060035461100a565b60035561068f60015443610ffd565b9160405192835260208301527ff9d7d804568de462be82d5c339adb0889f00ebbebe4ffb8b58abd40aed01108360403393a3005b604051636033c4fd60e11b8152600490fd5b3461040a57600036600319011261040a576020600154604051908152f35b3461040a57600036600319011261040a576020600354604051908152f35b3461040a57602036600319011261040a576004356000526006602052602060ff604060002054166040519015158152f35b3461040a57366003190160e0811261040a5760c01361040a5760c43567ffffffffffffffff811161040a5761077b903690600401610e7a565b50506040516001600160a01b0361079061123f565b16602082019081526107a0611255565b151560408301526044356060830152606435608083015260843560a083015260a43560c083015260c0825260e0820182811067ffffffffffffffff8211176103f4576108236060846108079484604052600354610100918284019788918551928391610e32565b8301918201526000610120820152036040810184520182610f35565b5190206040519161083383610efd565b338352436020840152436040840152600160608401528160005260046020526108a760406000206003606060018060a01b03875116966001600160601b0360a01b978885541617845560208101516001850155604081015160028501550151151591019060ff801983541691151516179055565b6040516108b381610efd565b3381526020810143815260408201908382526000606084015284600052600560205260406000209560018060a01b03845116908754161786555160018601555180519067ffffffffffffffff82116103f4576109126002870154610ec3565b601f8111610b3f575b50602090601f8311600114610ac45761097093836105b09894600394606094600092610ab9575b50508160011b9160001990861b1c19161760028501555b0151151591019060ff801983541691151516179055565b61097b60035461100a565b600355604051438152436020820152827ff9d7d804568de462be82d5c339adb0889f00ebbebe4ffb8b58abd40aed01108360403393a3817ffeebd37450dfc3563333a774bbb7a93af3cac48fbdae2340426a40f9c5df234760405160208152806109ea33956020830190610e55565b0390a36040516109f981610f19565b610a0161123f565b8152610a0b611255565b602082015260443560408201526064356060820152608435608082015260a060a435910152604051906020808301526008604083015267115e1958dd5d195960c21b606083015260608252610a5f82610efd565b8060005260056020526003604060002001600160ff198254161790557fbbb9534b79cda5e36feb34cc697d5e728db1a530363e152c539fb70b3f75f7ac60405180610aaa8582610ea8565b0390a260405191829182610ea8565b015190508a80610942565b906002870160005260206000209160005b601f1985168110610b27575093600184600394606094610970986105b09c98601f19811610610b0f575b505050811b016002850155610959565b015160001983881b60f8161c191690558a8080610aff565b91926020600181928685015181550194019201610ad5565b600287016000526020600020601f840160051c81019160208510610b80575b601f0160051c01905b818110610b74575061091b565b60008155600101610b67565b9091508190610b5e565b3461040a57602036600319011261040a5760043560005260046020526080604060002060018060a01b038154169060018101549060ff6003600283015492015416916040519384526020840152604083015215156060820152f35b3461040a57602036600319011261040a5760006060604051610c0681610efd565b8281528260208201528260408201520152600435600052600460205260806040600020604051610c3581610efd565b60018060a01b0382541691828252600181015460208301908152606060ff600360028501549460408701958652015416930192151583526040519384525160208401525160408301525115156060820152f35b3461040a57606036600319011261040a5760043567ffffffffffffffff811161040a57610cea610cdc610cc16020933690600401610e7a565b60409391935192839186830195604435916024359188611019565b03601f198101835282610f35565b519020604051908152f35b3461040a57604036600319011261040a5760005460043590602435906001600160a01b03163303610d5a57816040917ffaccb0639ff7851e0e24f3b2d9ab03cd62ffb63f5b4d90aaeff85bb078c1fa48936001558060025582519182526020820152a1005b6040516282b42960e81b8152600490fd5b3461040a576020908160031936011261040a57606081610d8c600093610efd565b828152828482015281604082015201526004356000526005815260406000209060405190610db982610efd565b82546001600160a01b03908116835260018401548284019081529093610e259160ff6003610de960028501610f57565b936040880194855201541693606086019415158552604051968796828852511690860152516040850152516080606085015260a0840190610e55565b9051151560808301520390f35b60005b838110610e455750506000910152565b8181015183820152602001610e35565b90602091610e6e81518092818552858086019101610e32565b601f01601f1916010190565b9181601f8401121561040a5782359167ffffffffffffffff831161040a576020838186019501011161040a57565b906040610ec092600181528160208201520190610e55565b90565b90600182811c92168015610ef3575b6020831014610edd57565b634e487b7160e01b600052602260045260246000fd5b91607f1691610ed2565b6080810190811067ffffffffffffffff8211176103f457604052565b60c0810190811067ffffffffffffffff8211176103f457604052565b90601f8019910116810190811067ffffffffffffffff8211176103f457604052565b9060405191826000825492610f6b84610ec3565b908184526001948581169081600014610fda5750600114610f97575b5050610f9592500383610f35565b565b9093915060005260209081600020936000915b818310610fc2575050610f9593508201013880610f87565b85548884018501529485019487945091830191610faa565b915050610f9594506020925060ff191682840152151560051b8201013880610f87565b9190820180921161045757565b60001981146104575760010190565b82604095939282370191825260208201520190565b6000918183526020916005835260409384812060018101541561122e5760038101805460ff811661121d5760ff1916600117905561106e90600201610f57565b60c0818051810103126112195785519061108782610f19565b808601516001600160a01b038116810361121557825286810151801515810361121557829160c0918860a09501526060810151898401526080810151606084015283810151608084015201519182910152421161114157508351928084015260088484015267115e1958dd5d195960c21b60608401526060835261110a83610efd565b7fbbb9534b79cda5e36feb34cc697d5e728db1a530363e152c539fb70b3f75f7ac61113c846001965191829182610ea8565b0390a2565b91929061121191856112059651927fbbb9534b79cda5e36feb34cc697d5e728db1a530363e152c539fb70b3f75f7ac6111d0856111a6868201606090602081526011602082015270111958591b1a5b9948195e18d959591959607a1b60408201520190565b03956111ba601f1997888101835282610f35565b84519182918a8352868884015286830190610e55565b0390a2519586918201606090602081526011602082015270111958591b1a5b9948195e18d959591959607a1b60408201520190565b03908101855284610f35565b9190565b8380fd5b5080fd5b8751639ea6d12760e01b8152600490fd5b8551639ea6d12760e01b8152600490fd5b600435906001600160a01b038216820361040a57565b60243590811515820361040a57565b90600091825260046020526040822060405161127f81610efd565b606060018060a01b0383541680835260018401549283602082015260ff600360028701549660408401978852015416151592839101521561130d57611307576001546112ca91610ffd565b8043106112e357505143116112df5760019190565b8190565b43810393915083116112f3579190565b634e487b7160e01b81526011600452602490fd5b50508190565b505050819056fea2646970667358221220b6a8a14576bfc76035608665d20931d1e509089ecb2ff8e1c99bc48e3403a9d264736f6c63430008140033",
+  "deployedBytecode": "0x608080604052600436101561001357600080fd5b60003560e01c9081632e4596ad14610d6b57508063334c754b14610cf55780634479ec0f14610c885780637795820c14610be5578063839df94514610b8a5780638874a2cd146107425780639140203914610711578063affed0e0146106f3578063b71ba9ce146106d5578063e900ead8146105b4578063e9ae5c5314610553578063ea22da6514610535578063ed18658214610509578063efb1af9114610496578063f851a4401461046d5763fa7fe7a0146100cf57600080fd5b3461040a57604036600319011261040a5767ffffffffffffffff60043581811161040a57610101903690600401610e7a565b6003549091600019820191821161045757604051918261012b602082019260243590878686611019565b039261013f601f1994858101835282610f35565b51902091826000526004602052604060002060018060a01b03908181541615610445576003810180549160ff831661043357610182600182015460015490610ffd565b43106104215760020154431161040f57600160ff198093161790558460005260066020526001604060002091825416179055604051906101c182610efd565b338252602082014381528787116103f457604051906101e8602086601f8b01160183610f35565b878252368887011161040a57878660208401376000602089840101526040840191825260608401926000845287600052600560205260406000209451166001600160601b0360a01b855416178455516001840155519687519081116103f4576102546002840154610ec3565b97601f89116103a9575b87985060009795969750602090601f831160011461030f5760409593836102db947ffeebd37450dfc3563333a774bbb7a93af3cac48fbdae2340426a40f9c5df23479a9794600394600092610304575b50508160011b9160001990851b1c19161760028401555b51151591019060ff801983541691151516179055565b825193849260208452816020850152848401376000838884010152601f339701168101030190a3005b0151905038806102ae565b90858316916002860160005260206000209260005b81811061038e5750847ffeebd37450dfc3563333a774bbb7a93af3cac48fbdae2340426a40f9c5df23479a979460039460409a98946102db9860019510610376575b505050811b0160028401556102c5565b015160001983871b60f8161c19169055388080610366565b8284015185558c995060019094019360209384019301610324565b600284016000526020600020601f830160051c810199602084106103ea575b601f0160051c01985b8981106103de575061025e565b600081556001016103d1565b90995089906103c8565b634e487b7160e01b600052604160045260246000fd5b600080fd5b60405163207e4acb60e11b8152600490fd5b604051635ef6c0c760e01b8152600490fd5b60405163a89ac15160e01b8152600490fd5b604051639ea6d12760e01b8152600490fd5b634e487b7160e01b600052601160045260246000fd5b3461040a57600036600319011261040a576000546040516001600160a01b039091168152602090f35b3461040a57602036600319011261040a576004356000526005602052604060002060018060a01b038154166001820154916104fd60ff60036104da60028501610f57565b930154169160405194859485526020850152608060408501526080840190610e55565b90151560608301520390f35b3461040a57602036600319011261040a576040610527600435611264565b825191151582526020820152f35b3461040a57600036600319011261040a576020600254604051908152f35b3461040a57604036600319011261040a5760243567ffffffffffffffff811161040a57610584903690600401610e7a565b505061059160043561102e565b906105b060405192839215158352604060208401526040830190610e55565b0390f35b3461040a57604036600319011261040a5760043560243560015481106106c35760025481116106c35781600052600660205260ff604060002054166106c3576105fd9043610ffd565b9061067560405161060d81610efd565b3381526003602082014381526040830186815260608401916000835286600052600460205260406000209460018060a01b039051166001600160601b0360a01b86541617855551600185015551600284015551151591019060ff801983541691151516179055565b61068060035461100a565b60035561068f60015443610ffd565b9160405192835260208301527ff9d7d804568de462be82d5c339adb0889f00ebbebe4ffb8b58abd40aed01108360403393a3005b604051636033c4fd60e11b8152600490fd5b3461040a57600036600319011261040a576020600154604051908152f35b3461040a57600036600319011261040a576020600354604051908152f35b3461040a57602036600319011261040a576004356000526006602052602060ff604060002054166040519015158152f35b3461040a57366003190160e0811261040a5760c01361040a5760c43567ffffffffffffffff811161040a5761077b903690600401610e7a565b50506040516001600160a01b0361079061123f565b16602082019081526107a0611255565b151560408301526044356060830152606435608083015260843560a083015260a43560c083015260c0825260e0820182811067ffffffffffffffff8211176103f4576108236060846108079484604052600354610100918284019788918551928391610e32565b8301918201526000610120820152036040810184520182610f35565b5190206040519161083383610efd565b338352436020840152436040840152600160608401528160005260046020526108a760406000206003606060018060a01b03875116966001600160601b0360a01b978885541617845560208101516001850155604081015160028501550151151591019060ff801983541691151516179055565b6040516108b381610efd565b3381526020810143815260408201908382526000606084015284600052600560205260406000209560018060a01b03845116908754161786555160018601555180519067ffffffffffffffff82116103f4576109126002870154610ec3565b601f8111610b3f575b50602090601f8311600114610ac45761097093836105b09894600394606094600092610ab9575b50508160011b9160001990861b1c19161760028501555b0151151591019060ff801983541691151516179055565b61097b60035461100a565b600355604051438152436020820152827ff9d7d804568de462be82d5c339adb0889f00ebbebe4ffb8b58abd40aed01108360403393a3817ffeebd37450dfc3563333a774bbb7a93af3cac48fbdae2340426a40f9c5df234760405160208152806109ea33956020830190610e55565b0390a36040516109f981610f19565b610a0161123f565b8152610a0b611255565b602082015260443560408201526064356060820152608435608082015260a060a435910152604051906020808301526008604083015267115e1958dd5d195960c21b606083015260608252610a5f82610efd565b8060005260056020526003604060002001600160ff198254161790557fbbb9534b79cda5e36feb34cc697d5e728db1a530363e152c539fb70b3f75f7ac60405180610aaa8582610ea8565b0390a260405191829182610ea8565b015190508a80610942565b906002870160005260206000209160005b601f1985168110610b27575093600184600394606094610970986105b09c98601f19811610610b0f575b505050811b016002850155610959565b015160001983881b60f8161c191690558a8080610aff565b91926020600181928685015181550194019201610ad5565b600287016000526020600020601f840160051c81019160208510610b80575b601f0160051c01905b818110610b74575061091b565b60008155600101610b67565b9091508190610b5e565b3461040a57602036600319011261040a5760043560005260046020526080604060002060018060a01b038154169060018101549060ff6003600283015492015416916040519384526020840152604083015215156060820152f35b3461040a57602036600319011261040a5760006060604051610c0681610efd565b8281528260208201528260408201520152600435600052600460205260806040600020604051610c3581610efd565b60018060a01b0382541691828252600181015460208301908152606060ff600360028501549460408701958652015416930192151583526040519384525160208401525160408301525115156060820152f35b3461040a57606036600319011261040a5760043567ffffffffffffffff811161040a57610cea610cdc610cc16020933690600401610e7a565b60409391935192839186830195604435916024359188611019565b03601f198101835282610f35565b519020604051908152f35b3461040a57604036600319011261040a5760005460043590602435906001600160a01b03163303610d5a57816040917ffaccb0639ff7851e0e24f3b2d9ab03cd62ffb63f5b4d90aaeff85bb078c1fa48936001558060025582519182526020820152a1005b6040516282b42960e81b8152600490fd5b3461040a576020908160031936011261040a57606081610d8c600093610efd565b828152828482015281604082015201526004356000526005815260406000209060405190610db982610efd565b82546001600160a01b03908116835260018401548284019081529093610e259160ff6003610de960028501610f57565b936040880194855201541693606086019415158552604051968796828852511690860152516040850152516080606085015260a0840190610e55565b9051151560808301520390f35b60005b838110610e455750506000910152565b8181015183820152602001610e35565b90602091610e6e81518092818552858086019101610e32565b601f01601f1916010190565b9181601f8401121561040a5782359167ffffffffffffffff831161040a576020838186019501011161040a57565b906040610ec092600181528160208201520190610e55565b90565b90600182811c92168015610ef3575b6020831014610edd57565b634e487b7160e01b600052602260045260246000fd5b91607f1691610ed2565b6080810190811067ffffffffffffffff8211176103f457604052565b60c0810190811067ffffffffffffffff8211176103f457604052565b90601f8019910116810190811067ffffffffffffffff8211176103f457604052565b9060405191826000825492610f6b84610ec3565b908184526001948581169081600014610fda5750600114610f97575b5050610f9592500383610f35565b565b9093915060005260209081600020936000915b818310610fc2575050610f9593508201013880610f87565b85548884018501529485019487945091830191610faa565b915050610f9594506020925060ff191682840152151560051b8201013880610f87565b9190820180921161045757565b60001981146104575760010190565b82604095939282370191825260208201520190565b6000918183526020916005835260409384812060018101541561122e5760038101805460ff811661121d5760ff1916600117905561106e90600201610f57565b60c0818051810103126112195785519061108782610f19565b808601516001600160a01b038116810361121557825286810151801515810361121557829160c0918860a09501526060810151898401526080810151606084015283810151608084015201519182910152421161114157508351928084015260088484015267115e1958dd5d195960c21b60608401526060835261110a83610efd565b7fbbb9534b79cda5e36feb34cc697d5e728db1a530363e152c539fb70b3f75f7ac61113c846001965191829182610ea8565b0390a2565b91929061121191856112059651927fbbb9534b79cda5e36feb34cc697d5e728db1a530363e152c539fb70b3f75f7ac6111d0856111a6868201606090602081526011602082015270111958591b1a5b9948195e18d959591959607a1b60408201520190565b03956111ba601f1997888101835282610f35565b84519182918a8352868884015286830190610e55565b0390a2519586918201606090602081526011602082015270111958591b1a5b9948195e18d959591959607a1b60408201520190565b03908101855284610f35565b9190565b8380fd5b5080fd5b8751639ea6d12760e01b8152600490fd5b8551639ea6d12760e01b8152600490fd5b600435906001600160a01b038216820361040a57565b60243590811515820361040a57565b90600091825260046020526040822060405161127f81610efd565b606060018060a01b0383541680835260018401549283602082015260ff600360028701549660408401978852015416151592839101521561130d57611307576001546112ca91610ffd565b8043106112e357505143116112df5760019190565b8190565b43810393915083116112f3579190565b634e487b7160e01b81526011600452602490fd5b50508190565b505050819056fea2646970667358221220b6a8a14576bfc76035608665d20931d1e509089ecb2ff8e1c99bc48e3403a9d264736f6c63430008140033",
+  "devdoc": {
+    "details": "Allows traders to commit to a signal before revealing it",
+    "kind": "dev",
+    "methods": {
+      "commit(bytes32,uint256)": {
+        "params": {
+          "commitmentHash": "Hash of (signalData || nonce || secret)",
+          "revealDelay": "Number of blocks to wait before reveal"
+        }
+      },
+      "commitAndExecute((address,bool,uint256,uint256,uint256,uint256),bytes)": {
+        "details": "Only use when speed is more important than MEV protection"
+      },
+      "createCommitmentHash(bytes,uint256,bytes32)": {
+        "details": "Helper for frontends"
+      },
+      "execute(bytes32,bytes)": {
+        "params": {
+          "commitmentHash": "The commitment hash",
+          "executionData": "Additional execution parameters"
+        }
+      },
+      "reveal(bytes,bytes32)": {
+        "params": {
+          "secret": "The secret used in commitment",
+          "signalData": "The actual signal data"
+        }
+      }
+    },
+    "title": "CommitReveal",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {
+      "admin()": {
+        "notice": "Contract admin"
+      },
+      "canReveal(bytes32)": {
+        "notice": "Check if commitment can be revealed now"
+      },
+      "commit(bytes32,uint256)": {
+        "notice": "Commit to a signal without revealing it"
+      },
+      "commitAndExecute((address,bool,uint256,uint256,uint256,uint256),bytes)": {
+        "notice": "Commit and execute in one transaction (less MEV protection)"
+      },
+      "commitments(bytes32)": {
+        "notice": "Commitment storage"
+      },
+      "createCommitmentHash(bytes,uint256,bytes32)": {
+        "notice": "Create commitment hash off-chain"
+      },
+      "execute(bytes32,bytes)": {
+        "notice": "Execute a revealed signal"
+      },
+      "getCommitment(bytes32)": {
+        "notice": "Get commitment details"
+      },
+      "getRevealedSignal(bytes32)": {
+        "notice": "Get revealed signal details"
+      },
+      "maxRevealDelay()": {
+        "notice": "Maximum time to reveal after commit (blocks)"
+      },
+      "minRevealDelay()": {
+        "notice": "Minimum time between commit and reveal (blocks)"
+      },
+      "nonce()": {
+        "notice": "Commitment nonce"
+      },
+      "reveal(bytes,bytes32)": {
+        "notice": "Reveal a previously committed signal"
+      },
+      "revealedSignals(bytes32)": {
+        "notice": "Revealed signals"
+      },
+      "usedCommitments(bytes32)": {
+        "notice": "Used commitment hashes (prevent replay)"
+      }
+    },
+    "notice": "Commit-reveal scheme for MEV-resistant signal execution",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 5,
+        "contract": "contracts/CommitReveal.sol:CommitReveal",
+        "label": "admin",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 8,
+        "contract": "contracts/CommitReveal.sol:CommitReveal",
+        "label": "minRevealDelay",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 11,
+        "contract": "contracts/CommitReveal.sol:CommitReveal",
+        "label": "maxRevealDelay",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 14,
+        "contract": "contracts/CommitReveal.sol:CommitReveal",
+        "label": "nonce",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 20,
+        "contract": "contracts/CommitReveal.sol:CommitReveal",
+        "label": "commitments",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_mapping(t_bytes32,t_struct(Commitment)40_storage)"
+      },
+      {
+        "astId": 26,
+        "contract": "contracts/CommitReveal.sol:CommitReveal",
+        "label": "revealedSignals",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_mapping(t_bytes32,t_struct(RevealedSignal)49_storage)"
+      },
+      {
+        "astId": 31,
+        "contract": "contracts/CommitReveal.sol:CommitReveal",
+        "label": "usedCommitments",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_mapping(t_bytes32,t_bool)"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_bytes32": {
+        "encoding": "inplace",
+        "label": "bytes32",
+        "numberOfBytes": "32"
+      },
+      "t_bytes_storage": {
+        "encoding": "bytes",
+        "label": "bytes",
+        "numberOfBytes": "32"
+      },
+      "t_mapping(t_bytes32,t_bool)": {
+        "encoding": "mapping",
+        "key": "t_bytes32",
+        "label": "mapping(bytes32 => bool)",
+        "numberOfBytes": "32",
+        "value": "t_bool"
+      },
+      "t_mapping(t_bytes32,t_struct(Commitment)40_storage)": {
+        "encoding": "mapping",
+        "key": "t_bytes32",
+        "label": "mapping(bytes32 => struct CommitReveal.Commitment)",
+        "numberOfBytes": "32",
+        "value": "t_struct(Commitment)40_storage"
+      },
+      "t_mapping(t_bytes32,t_struct(RevealedSignal)49_storage)": {
+        "encoding": "mapping",
+        "key": "t_bytes32",
+        "label": "mapping(bytes32 => struct CommitReveal.RevealedSignal)",
+        "numberOfBytes": "32",
+        "value": "t_struct(RevealedSignal)49_storage"
+      },
+      "t_struct(Commitment)40_storage": {
+        "encoding": "inplace",
+        "label": "struct CommitReveal.Commitment",
+        "members": [
+          {
+            "astId": 33,
+            "contract": "contracts/CommitReveal.sol:CommitReveal",
+            "label": "committer",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_address"
+          },
+          {
+            "astId": 35,
+            "contract": "contracts/CommitReveal.sol:CommitReveal",
+            "label": "commitBlock",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 37,
+            "contract": "contracts/CommitReveal.sol:CommitReveal",
+            "label": "revealDeadline",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 39,
+            "contract": "contracts/CommitReveal.sol:CommitReveal",
+            "label": "revealed",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_bool"
+          }
+        ],
+        "numberOfBytes": "128"
+      },
+      "t_struct(RevealedSignal)49_storage": {
+        "encoding": "inplace",
+        "label": "struct CommitReveal.RevealedSignal",
+        "members": [
+          {
+            "astId": 42,
+            "contract": "contracts/CommitReveal.sol:CommitReveal",
+            "label": "revealer",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_address"
+          },
+          {
+            "astId": 44,
+            "contract": "contracts/CommitReveal.sol:CommitReveal",
+            "label": "revealBlock",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 46,
+            "contract": "contracts/CommitReveal.sol:CommitReveal",
+            "label": "signalData",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_bytes_storage"
+          },
+          {
+            "astId": 48,
+            "contract": "contracts/CommitReveal.sol:CommitReveal",
+            "label": "executed",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_bool"
+          }
+        ],
+        "numberOfBytes": "128"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}

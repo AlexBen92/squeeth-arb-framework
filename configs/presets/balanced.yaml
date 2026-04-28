@@ -1,0 +1,86 @@
+# Balanced Strategy Preset
+# ========================
+# Moderate thresholds, balanced risk/reward
+# Target: Standard market conditions
+
+strategy:
+  name: "balanced"
+  description: "Balanced risk/reward strategy"
+
+# Signal thresholds
+signal:
+  entry_threshold: 0.015        # 1.5% mispricing required
+  exit_threshold: 0.005         # 0.5% exit threshold
+  min_confidence: 0.65          # 65% minimum confidence
+  zscore_window: 24             # 24 hour z-score window
+
+# Position sizing
+position:
+  max_position_size: 50.0       # Max 50 contracts
+  base_size: 10.0               # Base trade size
+  max_leverage: 2.5             # 2.5x max leverage
+  kelly_fraction: 0.5           # Half-Kelly sizing
+
+# Cost model
+costs:
+  taker_fee: 0.0005             # 0.05% exchange fee
+  gas_cost_usd: 3.0             # $3 gas (L2 estimate)
+  slippage_bps: 3.0             # 3 bps slippage
+  hedge_cost_bps: 2.0           # 2 bps for hedge
+  total_cost_threshold: 0.002   # 0.2% minimum edge
+
+# Volatility filtering
+volatility:
+  min_volatility: 0.25          # 25% min vol
+  max_volatility: 2.0           # 200% max vol
+  regime_filter: true           # Enable regime filter
+  stress_threshold: 1.5         # Avoid trading above 150% vol
+
+# Liquidity requirements
+liquidity:
+  min_liquidity_usd: 500000     # $500K minimum liquidity
+  max_position_ratio: 0.02      # Max 2% of liquidity
+  depth_check: true             # Check order book depth
+
+# Execution
+execution:
+  rebalance_frequency: 3600     # 1 hour
+  cooldown_blocks: 20           # 20 block cooldown
+  execution_delay: 1            # 1 block delay
+  slippage_tolerance: 0.005     # 0.5% slippage tolerance
+
+# Risk controls
+risk:
+  max_drawdown: 0.20            # 20% max drawdown
+  daily_loss_limit: 0.08        # 8% daily loss limit
+  max_open_exposure: 0.5        # 50% of capital max exposure
+  position_limit_per_side: 0.25 # 25% max per long/short
+  gamma_limit: 150.0            # Gamma exposure limit
+  vega_limit: 75.0              # Vega exposure limit
+
+# Hedge parameters
+hedge:
+  hedge_ratio: 0.95             # Slightly under-hedge for cost
+  delta_tolerance: 0.10         # 10% delta tolerance
+  rebalance_threshold: 0.03     # 3% delta drift triggers rebalance
+
+# Stop loss
+stop_loss:
+  enabled: true
+  trailing_stop: true
+  drawdown_stop: 0.15           # 15% drawdown stop
+  timeout_stop: 120             # 5 days max position hold
+
+# Research settings
+research:
+  backtest_start: "2024-01-01"
+  backtest_end: "2024-12-31"
+  min_trades: 30                # Minimum 30 trades for validation
+  validation_split: 0.2         # 20% for validation
+
+# MEV protection
+mev:
+  use_private_tx: true
+  commit_reveal: true           # Use commit-reveal
+  max_slippage: 0.005           # 0.5% max slippage
+  deadline_blocks: 3            # 3 block deadline

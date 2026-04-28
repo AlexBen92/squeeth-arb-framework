@@ -1,0 +1,1225 @@
+{
+  "address": "0x82646884d0e549041c19666B091aAf9625cE976b",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "maxPositionSize",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxOpenExposure",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxLeverage",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxDrawdown",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "dailyLossLimit",
+              "type": "uint256"
+            },
+            {
+              "internalType": "int256",
+              "name": "maxGamma",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "maxVega",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "maxDelta",
+              "type": "int256"
+            }
+          ],
+          "internalType": "struct RiskManager.RiskLimits",
+          "name": "_limits",
+          "type": "tuple"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_circuitBreakerDuration",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "CircuitBreakerActive",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ContractPaused",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidLimit",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "Unauthorized",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "authorized",
+          "type": "bool"
+        }
+      ],
+      "name": "CallerAuthorized",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [],
+      "name": "CircuitBreakerReset",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "duration",
+          "type": "uint256"
+        }
+      ],
+      "name": "CircuitBreakerTriggered",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "loss",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "limit",
+          "type": "uint256"
+        }
+      ],
+      "name": "DailyLossLimitBreached",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "drawdown",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "limit",
+          "type": "uint256"
+        }
+      ],
+      "name": "DrawdownLimitBreached",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "int256",
+          "name": "delta",
+          "type": "int256"
+        },
+        {
+          "indexed": false,
+          "internalType": "int256",
+          "name": "gamma",
+          "type": "int256"
+        },
+        {
+          "indexed": false,
+          "internalType": "int256",
+          "name": "vega",
+          "type": "int256"
+        }
+      ],
+      "name": "GreeksUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "paused",
+          "type": "bool"
+        }
+      ],
+      "name": "PausedUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "enum RiskManager.RiskCheckResult",
+          "name": "result",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "reason",
+          "type": "string"
+        }
+      ],
+      "name": "PositionChecked",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "maxPositionSize",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxOpenExposure",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxLeverage",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxDrawdown",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "dailyLossLimit",
+              "type": "uint256"
+            },
+            {
+              "internalType": "int256",
+              "name": "maxGamma",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "maxVega",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "maxDelta",
+              "type": "int256"
+            }
+          ],
+          "indexed": false,
+          "internalType": "struct RiskManager.RiskLimits",
+          "name": "limits",
+          "type": "tuple"
+        }
+      ],
+      "name": "RiskLimitsUpdated",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "admin",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "authorized",
+          "type": "bool"
+        }
+      ],
+      "name": "authorizeCaller",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "authorizedCallers",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "int256",
+              "name": "delta",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "gamma",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "vega",
+              "type": "int256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "notional",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "leverage",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct RiskManager.PositionRisk",
+          "name": "tradePosition",
+          "type": "tuple"
+        },
+        {
+          "internalType": "uint256",
+          "name": "volatilityRegime",
+          "type": "uint256"
+        }
+      ],
+      "name": "checkTrade",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "enum RiskManager.RiskCheckResult",
+              "name": "result",
+              "type": "uint8"
+            },
+            {
+              "internalType": "string",
+              "name": "reason",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "limit",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "current",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct RiskManager.RiskCheck",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "circuitBreakerDuration",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "circuitBreakerTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "notional",
+          "type": "uint256"
+        }
+      ],
+      "name": "closePosition",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "currentDelta",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "",
+          "type": "int256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "currentExposure",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "currentGamma",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "",
+          "type": "int256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "currentVega",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "",
+          "type": "int256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "dailyLossLimit",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "dailyPnL",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "dayStartTimestamp",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getRiskLimits",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "maxPositionSize",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxOpenExposure",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxLeverage",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxDrawdown",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "dailyLossLimit",
+              "type": "uint256"
+            },
+            {
+              "internalType": "int256",
+              "name": "maxGamma",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "maxVega",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "maxDelta",
+              "type": "int256"
+            }
+          ],
+          "internalType": "struct RiskManager.RiskLimits",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getRiskState",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "exposure",
+          "type": "uint256"
+        },
+        {
+          "internalType": "int256",
+          "name": "delta",
+          "type": "int256"
+        },
+        {
+          "internalType": "int256",
+          "name": "gamma",
+          "type": "int256"
+        },
+        {
+          "internalType": "int256",
+          "name": "vega",
+          "type": "int256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "dailyLoss",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "inCircuitBreaker",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "isCircuitBreakerActive",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxDelta",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "",
+          "type": "int256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxDrawdown",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxGamma",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "",
+          "type": "int256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxLeverage",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxOpenExposure",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxPositionSize",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxVega",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "",
+          "type": "int256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "paused",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "peakEquity",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int256",
+          "name": "realizedPnL",
+          "type": "int256"
+        }
+      ],
+      "name": "recordPnL",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "regimeMaxPosition",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "resetCircuitBreaker",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "resetDailyTracking",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "_paused",
+          "type": "bool"
+        }
+      ],
+      "name": "setPaused",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "regime",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "maxPosition",
+          "type": "uint256"
+        }
+      ],
+      "name": "setRegimeMaxPosition",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "maxPositionSize",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxOpenExposure",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxLeverage",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxDrawdown",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "dailyLossLimit",
+              "type": "uint256"
+            },
+            {
+              "internalType": "int256",
+              "name": "maxGamma",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "maxVega",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "maxDelta",
+              "type": "int256"
+            }
+          ],
+          "internalType": "struct RiskManager.RiskLimits",
+          "name": "_limits",
+          "type": "tuple"
+        }
+      ],
+      "name": "setRiskLimits",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "duration",
+          "type": "uint256"
+        }
+      ],
+      "name": "triggerCircuitBreaker",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int256",
+          "name": "delta",
+          "type": "int256"
+        },
+        {
+          "internalType": "int256",
+          "name": "gamma",
+          "type": "int256"
+        },
+        {
+          "internalType": "int256",
+          "name": "vega",
+          "type": "int256"
+        }
+      ],
+      "name": "updateGreeks",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xdd04b7cdf0877689284bfde066c24d92d8c57a6c5e10fcfe09bb40943341ea01",
+  "receipt": {
+    "to": null,
+    "from": "0x5038d5Ad678b12F4B1824B8299F7f69d397cc039",
+    "contractAddress": "0x82646884d0e549041c19666B091aAf9625cE976b",
+    "transactionIndex": 242,
+    "gasUsed": "1496268",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x1b0c2eaf814c3c292639c4ec5f5b358ab5f49d4b7388ffc075b98cb0ff24bcfb",
+    "transactionHash": "0xdd04b7cdf0877689284bfde066c24d92d8c57a6c5e10fcfe09bb40943341ea01",
+    "logs": [],
+    "blockNumber": 10712193,
+    "cumulativeGasUsed": "36991959",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    {
+      "maxPositionSize": "100000000000000000000",
+      "maxOpenExposure": "1000000000000000000000",
+      "maxLeverage": 5,
+      "maxDrawdown": 20,
+      "dailyLossLimit": "50000000000000000000",
+      "maxGamma": "150000000000000000000",
+      "maxVega": "75000000000000000000",
+      "maxDelta": "200000000000000000000"
+    },
+    3600
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "d3e924cfe18277cd1a075aa00e7db1bd",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"maxPositionSize\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxOpenExposure\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxLeverage\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxDrawdown\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"dailyLossLimit\",\"type\":\"uint256\"},{\"internalType\":\"int256\",\"name\":\"maxGamma\",\"type\":\"int256\"},{\"internalType\":\"int256\",\"name\":\"maxVega\",\"type\":\"int256\"},{\"internalType\":\"int256\",\"name\":\"maxDelta\",\"type\":\"int256\"}],\"internalType\":\"struct RiskManager.RiskLimits\",\"name\":\"_limits\",\"type\":\"tuple\"},{\"internalType\":\"uint256\",\"name\":\"_circuitBreakerDuration\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"CircuitBreakerActive\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ContractPaused\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidLimit\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"Unauthorized\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"caller\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"authorized\",\"type\":\"bool\"}],\"name\":\"CallerAuthorized\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"CircuitBreakerReset\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"duration\",\"type\":\"uint256\"}],\"name\":\"CircuitBreakerTriggered\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"loss\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"limit\",\"type\":\"uint256\"}],\"name\":\"DailyLossLimitBreached\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"drawdown\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"limit\",\"type\":\"uint256\"}],\"name\":\"DrawdownLimitBreached\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"int256\",\"name\":\"delta\",\"type\":\"int256\"},{\"indexed\":false,\"internalType\":\"int256\",\"name\":\"gamma\",\"type\":\"int256\"},{\"indexed\":false,\"internalType\":\"int256\",\"name\":\"vega\",\"type\":\"int256\"}],\"name\":\"GreeksUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"paused\",\"type\":\"bool\"}],\"name\":\"PausedUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"caller\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"enum RiskManager.RiskCheckResult\",\"name\":\"result\",\"type\":\"uint8\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"reason\",\"type\":\"string\"}],\"name\":\"PositionChecked\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"maxPositionSize\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxOpenExposure\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxLeverage\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxDrawdown\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"dailyLossLimit\",\"type\":\"uint256\"},{\"internalType\":\"int256\",\"name\":\"maxGamma\",\"type\":\"int256\"},{\"internalType\":\"int256\",\"name\":\"maxVega\",\"type\":\"int256\"},{\"internalType\":\"int256\",\"name\":\"maxDelta\",\"type\":\"int256\"}],\"indexed\":false,\"internalType\":\"struct RiskManager.RiskLimits\",\"name\":\"limits\",\"type\":\"tuple\"}],\"name\":\"RiskLimitsUpdated\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"admin\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"caller\",\"type\":\"address\"},{\"internalType\":\"bool\",\"name\":\"authorized\",\"type\":\"bool\"}],\"name\":\"authorizeCaller\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"authorizedCallers\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"int256\",\"name\":\"delta\",\"type\":\"int256\"},{\"internalType\":\"int256\",\"name\":\"gamma\",\"type\":\"int256\"},{\"internalType\":\"int256\",\"name\":\"vega\",\"type\":\"int256\"},{\"internalType\":\"uint256\",\"name\":\"notional\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"leverage\",\"type\":\"uint256\"}],\"internalType\":\"struct RiskManager.PositionRisk\",\"name\":\"tradePosition\",\"type\":\"tuple\"},{\"internalType\":\"uint256\",\"name\":\"volatilityRegime\",\"type\":\"uint256\"}],\"name\":\"checkTrade\",\"outputs\":[{\"components\":[{\"internalType\":\"enum RiskManager.RiskCheckResult\",\"name\":\"result\",\"type\":\"uint8\"},{\"internalType\":\"string\",\"name\":\"reason\",\"type\":\"string\"},{\"internalType\":\"uint256\",\"name\":\"limit\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"current\",\"type\":\"uint256\"}],\"internalType\":\"struct RiskManager.RiskCheck\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"circuitBreakerDuration\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"circuitBreakerTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"notional\",\"type\":\"uint256\"}],\"name\":\"closePosition\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"currentDelta\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"\",\"type\":\"int256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"currentExposure\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"currentGamma\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"\",\"type\":\"int256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"currentVega\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"\",\"type\":\"int256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"dailyLossLimit\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"dailyPnL\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"dayStartTimestamp\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getRiskLimits\",\"outputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"maxPositionSize\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxOpenExposure\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxLeverage\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxDrawdown\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"dailyLossLimit\",\"type\":\"uint256\"},{\"internalType\":\"int256\",\"name\":\"maxGamma\",\"type\":\"int256\"},{\"internalType\":\"int256\",\"name\":\"maxVega\",\"type\":\"int256\"},{\"internalType\":\"int256\",\"name\":\"maxDelta\",\"type\":\"int256\"}],\"internalType\":\"struct RiskManager.RiskLimits\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getRiskState\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"exposure\",\"type\":\"uint256\"},{\"internalType\":\"int256\",\"name\":\"delta\",\"type\":\"int256\"},{\"internalType\":\"int256\",\"name\":\"gamma\",\"type\":\"int256\"},{\"internalType\":\"int256\",\"name\":\"vega\",\"type\":\"int256\"},{\"internalType\":\"uint256\",\"name\":\"dailyLoss\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"inCircuitBreaker\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"isCircuitBreakerActive\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"maxDelta\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"\",\"type\":\"int256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"maxDrawdown\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"maxGamma\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"\",\"type\":\"int256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"maxLeverage\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"maxOpenExposure\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"maxPositionSize\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"maxVega\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"\",\"type\":\"int256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"paused\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"peakEquity\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"int256\",\"name\":\"realizedPnL\",\"type\":\"int256\"}],\"name\":\"recordPnL\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"regimeMaxPosition\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"resetCircuitBreaker\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"resetDailyTracking\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"_paused\",\"type\":\"bool\"}],\"name\":\"setPaused\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"regime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxPosition\",\"type\":\"uint256\"}],\"name\":\"setRegimeMaxPosition\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"maxPositionSize\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxOpenExposure\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxLeverage\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxDrawdown\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"dailyLossLimit\",\"type\":\"uint256\"},{\"internalType\":\"int256\",\"name\":\"maxGamma\",\"type\":\"int256\"},{\"internalType\":\"int256\",\"name\":\"maxVega\",\"type\":\"int256\"},{\"internalType\":\"int256\",\"name\":\"maxDelta\",\"type\":\"int256\"}],\"internalType\":\"struct RiskManager.RiskLimits\",\"name\":\"_limits\",\"type\":\"tuple\"}],\"name\":\"setRiskLimits\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"duration\",\"type\":\"uint256\"}],\"name\":\"triggerCircuitBreaker\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"int256\",\"name\":\"delta\",\"type\":\"int256\"},{\"internalType\":\"int256\",\"name\":\"gamma\",\"type\":\"int256\"},{\"internalType\":\"int256\",\"name\":\"vega\",\"type\":\"int256\"}],\"name\":\"updateGreeks\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Implements position limits, drawdown stops, and circuit breakers\",\"kind\":\"dev\",\"methods\":{\"checkTrade((int256,int256,int256,uint256,uint256),uint256)\":{\"params\":{\"tradePosition\":\"Position risk of the trade\",\"volatilityRegime\":\"Current volatility regime (0-3)\"}},\"recordPnL(int256)\":{\"params\":{\"realizedPnL\":\"Positive for profit, negative for loss (as signed int)\"}}},\"title\":\"RiskManager\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"admin()\":{\"notice\":\"Risk admin\"},\"authorizedCallers(address)\":{\"notice\":\"Addresses authorized to query risk checks\"},\"checkTrade((int256,int256,int256,uint256,uint256),uint256)\":{\"notice\":\"Check if a trade is allowed under risk limits\"},\"circuitBreakerDuration()\":{\"notice\":\"Circuit breaker duration\"},\"circuitBreakerTime()\":{\"notice\":\"Circuit breaker triggered timestamp\"},\"closePosition(uint256)\":{\"notice\":\"Close position and reduce exposure\"},\"getRiskLimits()\":{\"notice\":\"Get current risk limits\"},\"getRiskState()\":{\"notice\":\"Get current risk state\"},\"isCircuitBreakerActive()\":{\"notice\":\"Check if circuit breaker is active\"},\"paused()\":{\"notice\":\"Emergency pause state\"},\"recordPnL(int256)\":{\"notice\":\"Record realized PnL\"},\"updateGreeks(int256,int256,int256)\":{\"notice\":\"Update current Greeks (for hedging)\"}},\"notice\":\"Institutional-grade risk controls for Squeeth arbitrage\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/RiskManager.sol\":\"RiskManager\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"contracts/RiskManager.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.20;\\n\\n/**\\n * @title RiskManager\\n * @notice Institutional-grade risk controls for Squeeth arbitrage\\n * @dev Implements position limits, drawdown stops, and circuit breakers\\n */\\ncontract RiskManager {\\n    // ========================================================================\\n    // State Variables\\n    // ========================================================================\\n\\n    /// @notice Risk admin\\n    address public admin;\\n\\n    /// @notice Addresses authorized to query risk checks\\n    mapping(address => bool) public authorizedCallers;\\n\\n    /// @notice Emergency pause state\\n    bool public paused;\\n\\n    /// @notice Circuit breaker triggered timestamp\\n    uint256 public circuitBreakerTime;\\n\\n    /// @notice Circuit breaker duration\\n    uint256 public circuitBreakerDuration;\\n\\n    // Position limits\\n    uint256 public maxPositionSize;\\n    uint256 public maxOpenExposure;\\n    uint256 public maxLeverage;\\n\\n    // Drawdown limits\\n    uint256 public maxDrawdown;\\n    uint256 public dailyLossLimit;\\n    uint256 public peakEquity;\\n\\n    // Greeks limits\\n    int256 public maxGamma;\\n    int256 public maxVega;\\n    int256 public maxDelta;\\n\\n    // State tracking\\n    int256 public currentDelta;\\n    int256 public currentGamma;\\n    int256 public currentVega;\\n    uint256 public currentExposure;\\n\\n    // Daily tracking\\n    uint256 public dailyPnL;\\n    uint256 public dayStartTimestamp;\\n\\n    // Volatility regime limits\\n    mapping(uint256 => uint256) public regimeMaxPosition; // regime -> max position\\n\\n    // ========================================================================\\n    // Enums & Structs\\n    // ========================================================================\\n\\n    enum RiskCheckResult {\\n        APPROVED,\\n        POSITION_LIMIT,\\n        EXPOSURE_LIMIT,\\n        LEVERAGE_LIMIT,\\n        DRAWDOWN_LIMIT,\\n        DAILY_LOSS_LIMIT,\\n        GREEKS_LIMIT,\\n        VOLATILITY_REGIME,\\n        CIRCUIT_BREAKER,\\n        PAUSED\\n    }\\n\\n    struct RiskLimits {\\n        uint256 maxPositionSize;\\n        uint256 maxOpenExposure;\\n        uint256 maxLeverage;\\n        uint256 maxDrawdown;\\n        uint256 dailyLossLimit;\\n        int256 maxGamma;\\n        int256 maxVega;\\n        int256 maxDelta;\\n    }\\n\\n    struct PositionRisk {\\n        int256 delta;\\n        int256 gamma;\\n        int256 vega;\\n        uint256 notional;\\n        uint256 leverage;\\n    }\\n\\n    struct RiskCheck {\\n        RiskCheckResult result;\\n        string reason;\\n        uint256 limit;\\n        uint256 current;\\n    }\\n\\n    // ========================================================================\\n    // Events\\n    // ========================================================================\\n\\n    event RiskLimitsUpdated(RiskLimits limits);\\n\\n    event PositionChecked(\\n        address indexed caller,\\n        RiskCheckResult result,\\n        string reason\\n    );\\n\\n    event CircuitBreakerTriggered(uint256 duration);\\n    event CircuitBreakerReset();\\n\\n    event DailyLossLimitBreached(uint256 loss, uint256 limit);\\n    event DrawdownLimitBreached(uint256 drawdown, uint256 limit);\\n\\n    event PausedUpdated(bool paused);\\n    event GreeksUpdated(int256 delta, int256 gamma, int256 vega);\\n\\n    event CallerAuthorized(address indexed caller, bool authorized);\\n\\n    // ========================================================================\\n    // Errors\\n    // ========================================================================\\n\\n    error Unauthorized();\\n    error CircuitBreakerActive();\\n    error ContractPaused();\\n    error InvalidLimit();\\n\\n    // ========================================================================\\n    // Modifiers\\n    // ========================================================================\\n\\n    modifier onlyAdmin() {\\n        if (msg.sender != admin) revert Unauthorized();\\n        _;\\n    }\\n\\n    modifier onlyAuthorized() {\\n        if (!authorizedCallers[msg.sender]) revert Unauthorized();\\n        _;\\n    }\\n\\n    modifier whenNotPaused() {\\n        if (paused) revert ContractPaused();\\n        _;\\n    }\\n\\n    modifier notInCircuitBreaker() {\\n        if (block.timestamp < circuitBreakerTime + circuitBreakerDuration) {\\n            revert CircuitBreakerActive();\\n        }\\n        _;\\n    }\\n\\n    // ========================================================================\\n    // Constructor\\n    // ========================================================================\\n\\n    constructor(\\n        RiskLimits memory _limits,\\n        uint256 _circuitBreakerDuration\\n    ) {\\n        admin = msg.sender;\\n        authorizedCallers[msg.sender] = true;\\n        paused = false;\\n        circuitBreakerTime = 0;\\n        circuitBreakerDuration = _circuitBreakerDuration;\\n\\n        _setLimits(_limits);\\n\\n        // Initialize regime limits\\n        regimeMaxPosition[0] = _limits.maxPositionSize;      // LOW\\n        regimeMaxPosition[1] = _limits.maxPositionSize;      // NORMAL\\n        regimeMaxPosition[2] = _limits.maxPositionSize / 2;  // ELEVATED\\n        regimeMaxPosition[3] = _limits.maxPositionSize / 4;  // EXTREME\\n\\n        dayStartTimestamp = block.timestamp;\\n        peakEquity = 100000 * 1e18; // $100K starting\\n    }\\n\\n    // ========================================================================\\n    // External Functions\\n    // ========================================================================\\n\\n    /**\\n     * @notice Check if a trade is allowed under risk limits\\n     * @param tradePosition Position risk of the trade\\n     * @param volatilityRegime Current volatility regime (0-3)\\n     */\\n    function checkTrade(\\n        PositionRisk calldata tradePosition,\\n        uint256 volatilityRegime\\n    ) external onlyAuthorized whenNotPaused notInCircuitBreaker\\n        returns (RiskCheck memory)\\n    {\\n        // Update daily tracking\\n        _updateDay();\\n\\n        // Check position size\\n        uint256 regimeLimit = regimeMaxPosition[volatilityRegime];\\n        if (tradePosition.notional > regimeLimit) {\\n            emit PositionChecked(\\n                msg.sender,\\n                RiskCheckResult.POSITION_LIMIT,\\n                \\\"Position size exceeds regime limit\\\"\\n            );\\n            return RiskCheck({\\n                result: RiskCheckResult.POSITION_LIMIT,\\n                reason: \\\"Position size exceeds regime limit\\\",\\n                limit: regimeLimit,\\n                current: tradePosition.notional\\n            });\\n        }\\n\\n        // Check exposure\\n        if (currentExposure + tradePosition.notional > maxOpenExposure) {\\n            emit PositionChecked(\\n                msg.sender,\\n                RiskCheckResult.EXPOSURE_LIMIT,\\n                \\\"Exceeds max open exposure\\\"\\n            );\\n            return RiskCheck({\\n                result: RiskCheckResult.EXPOSURE_LIMIT,\\n                reason: \\\"Exceeds max open exposure\\\",\\n                limit: maxOpenExposure,\\n                current: currentExposure + tradePosition.notional\\n            });\\n        }\\n\\n        // Check leverage\\n        if (tradePosition.leverage > maxLeverage) {\\n            emit PositionChecked(\\n                msg.sender,\\n                RiskCheckResult.LEVERAGE_LIMIT,\\n                \\\"Leverage too high\\\"\\n            );\\n            return RiskCheck({\\n                result: RiskCheckResult.LEVERAGE_LIMIT,\\n                reason: \\\"Leverage exceeds limit\\\",\\n                limit: maxLeverage,\\n                current: tradePosition.leverage\\n            });\\n        }\\n\\n        // Check Greeks\\n        if (tradePosition.gamma > 0 && currentGamma + tradePosition.gamma > maxGamma) {\\n            emit PositionChecked(\\n                msg.sender,\\n                RiskCheckResult.GREEKS_LIMIT,\\n                \\\"Gamma exposure too high\\\"\\n            );\\n            return RiskCheck({\\n                result: RiskCheckResult.GREEKS_LIMIT,\\n                reason: \\\"Gamma exposure exceeds limit\\\",\\n                limit: uint256(maxGamma),\\n                current: uint256(currentGamma + tradePosition.gamma)\\n            });\\n        }\\n\\n        if (tradePosition.vega > 0 && currentVega + tradePosition.vega > maxVega) {\\n            emit PositionChecked(\\n                msg.sender,\\n                RiskCheckResult.GREEKS_LIMIT,\\n                \\\"Vega exposure too high\\\"\\n            );\\n            return RiskCheck({\\n                result: RiskCheckResult.GREEKS_LIMIT,\\n                reason: \\\"Vega exposure exceeds limit\\\",\\n                limit: uint256(maxVega),\\n                current: uint256(currentVega + tradePosition.vega)\\n            });\\n        }\\n\\n        // Update current exposure\\n        currentExposure += tradePosition.notional;\\n        currentGamma += tradePosition.gamma;\\n        currentVega += tradePosition.vega;\\n        currentDelta += tradePosition.delta;\\n\\n        emit GreeksUpdated(currentDelta, currentGamma, currentVega);\\n\\n        emit PositionChecked(msg.sender, RiskCheckResult.APPROVED, \\\"\\\");\\n\\n        return RiskCheck({\\n            result: RiskCheckResult.APPROVED,\\n            reason: \\\"\\\",\\n            limit: 0,\\n            current: 0\\n        });\\n    }\\n\\n    /**\\n     * @notice Record realized PnL\\n     * @param realizedPnL Positive for profit, negative for loss (as signed int)\\n     */\\n    function recordPnL(int256 realizedPnL) external onlyAuthorized {\\n        _updateDay();\\n\\n        if (realizedPnL >= 0) {\\n            // Profit: reduce daily loss\\n            uint256 profit = uint256(realizedPnL);\\n            if (profit > dailyPnL) {\\n                dailyPnL = 0;\\n            } else {\\n                dailyPnL -= profit;\\n            }\\n\\n            // Update peak equity\\n            uint256 totalEquity = peakEquity + profit; // Simplified\\n            if (totalEquity > peakEquity) {\\n                peakEquity = totalEquity;\\n            }\\n        } else {\\n            // Loss\\n            uint256 loss = uint256(-realizedPnL);\\n            dailyPnL += loss;\\n\\n            // Check daily loss limit\\n            if (dailyPnL > dailyLossLimit) {\\n                emit DailyLossLimitBreached(dailyPnL, dailyLossLimit);\\n                _triggerCircuitBreaker();\\n            }\\n\\n            // Check drawdown limit\\n            uint256 currentEquity = peakEquity; // Simplified\\n            uint256 drawdown = peakEquity - currentEquity;\\n            uint256 drawdownPct = (drawdown * 100) / peakEquity;\\n\\n            if (drawdownPct > maxDrawdown) {\\n                emit DrawdownLimitBreached(drawdownPct, maxDrawdown);\\n                _triggerCircuitBreaker();\\n            }\\n        }\\n    }\\n\\n    /**\\n     * @notice Update current Greeks (for hedging)\\n     */\\n    function updateGreeks(\\n        int256 delta,\\n        int256 gamma,\\n        int256 vega\\n    ) external onlyAuthorized {\\n        currentDelta = delta;\\n        currentGamma = gamma;\\n        currentVega = vega;\\n\\n        emit GreeksUpdated(delta, gamma, vega);\\n    }\\n\\n    /**\\n     * @notice Close position and reduce exposure\\n     */\\n    function closePosition(uint256 notional) external onlyAuthorized {\\n        if (notional > currentExposure) {\\n            currentExposure = 0;\\n        } else {\\n            currentExposure -= notional;\\n        }\\n    }\\n\\n    // ========================================================================\\n    // View Functions\\n    // ========================================================================\\n\\n    /**\\n     * @notice Get current risk limits\\n     */\\n    function getRiskLimits() external view returns (RiskLimits memory) {\\n        return RiskLimits({\\n            maxPositionSize: maxPositionSize,\\n            maxOpenExposure: maxOpenExposure,\\n            maxLeverage: maxLeverage,\\n            maxDrawdown: maxDrawdown,\\n            dailyLossLimit: dailyLossLimit,\\n            maxGamma: maxGamma,\\n            maxVega: maxVega,\\n            maxDelta: maxDelta\\n        });\\n    }\\n\\n    /**\\n     * @notice Get current risk state\\n     */\\n    function getRiskState()\\n        external\\n        view\\n        returns (\\n            uint256 exposure,\\n            int256 delta,\\n            int256 gamma,\\n            int256 vega,\\n            uint256 dailyLoss,\\n            bool inCircuitBreaker\\n        )\\n    {\\n        return (\\n            currentExposure,\\n            currentDelta,\\n            currentGamma,\\n            currentVega,\\n            dailyPnL,\\n            block.timestamp < circuitBreakerTime + circuitBreakerDuration\\n        );\\n    }\\n\\n    /**\\n     * @notice Check if circuit breaker is active\\n     */\\n    function isCircuitBreakerActive() external view returns (bool) {\\n        return block.timestamp < circuitBreakerTime + circuitBreakerDuration;\\n    }\\n\\n    // ========================================================================\\n    // Admin Functions\\n    // ========================================================================\\n\\n    function setRiskLimits(RiskLimits calldata _limits) external onlyAdmin {\\n        _setLimits(_limits);\\n        emit RiskLimitsUpdated(_limits);\\n    }\\n\\n    function setRegimeMaxPosition(\\n        uint256 regime,\\n        uint256 maxPosition\\n    ) external onlyAdmin {\\n        require(regime <= 3, \\\"Invalid regime\\\");\\n        regimeMaxPosition[regime] = maxPosition;\\n    }\\n\\n    function setPaused(bool _paused) external onlyAdmin {\\n        paused = _paused;\\n        emit PausedUpdated(_paused);\\n    }\\n\\n    function triggerCircuitBreaker(uint256 duration) external onlyAdmin {\\n        circuitBreakerDuration = duration;\\n        _triggerCircuitBreaker();\\n    }\\n\\n    function resetCircuitBreaker() external onlyAdmin {\\n        circuitBreakerTime = 0;\\n        emit CircuitBreakerReset();\\n    }\\n\\n    function authorizeCaller(address caller, bool authorized) external onlyAdmin {\\n        authorizedCallers[caller] = authorized;\\n        emit CallerAuthorized(caller, authorized);\\n    }\\n\\n    function resetDailyTracking() external onlyAdmin {\\n        dailyPnL = 0;\\n        dayStartTimestamp = block.timestamp;\\n    }\\n\\n    // ========================================================================\\n    // Internal Functions\\n    // ========================================================================\\n\\n    function _setLimits(RiskLimits memory _limits) internal {\\n        maxPositionSize = _limits.maxPositionSize;\\n        maxOpenExposure = _limits.maxOpenExposure;\\n        maxLeverage = _limits.maxLeverage;\\n        maxDrawdown = _limits.maxDrawdown;\\n        dailyLossLimit = _limits.dailyLossLimit;\\n        maxGamma = _limits.maxGamma;\\n        maxVega = _limits.maxVega;\\n        maxDelta = _limits.maxDelta;\\n    }\\n\\n    function _triggerCircuitBreaker() internal {\\n        circuitBreakerTime = block.timestamp;\\n        emit CircuitBreakerTriggered(circuitBreakerDuration);\\n    }\\n\\n    function _updateDay() internal {\\n        // Reset daily tracking if new day\\n        uint256 currentDay = block.timestamp / 1 days;\\n        uint256 startDay = dayStartTimestamp / 1 days;\\n\\n        if (currentDay > startDay) {\\n            dailyPnL = 0;\\n            dayStartTimestamp = block.timestamp;\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0x8ee48c9e2bf14c624cc8323361f8755b83a2862cb1684d13847db35407e24829\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x60803461018257601f61149538819003918201601f1916830192916001600160401b0391908285118486101761016c57808492604096875283398101039161012083126101825761010080931261018257835190838201928284109084111761016c57849283528051825260208101519060208301918252838101519484840195865260608201516060850190815260808301516080860190815260a08401519160a0870192835260c08501519360c0880194855260e08601519560e089019687520151986000993360018060a01b03198c5416178b55338b526001602052898b2060ff1990600182825416179055600254166002558a600355600455875196876005555160065551600755516008555160095551600b5551600c5551600d5583805260146020528284205580516001845282842055805160011c60028452828420555160021c916003815220554260135569152d02c7e14af6800000600a555161130d90816101888239f35b634e487b7160e01b600052604160045260246000fd5b600080fdfe6080604081815260048036101561001557600080fd5b60009260e08435811c918263127309e114610cac5750816315ef6c7b14610c8c57816316c38b3c14610c1d578163183e79a314610bc45781631cbace8714610b8f578163256789b714610b6f57816330c6148714610b4f578163322c97b914610b2f57816332941ecb14610b015781634391d4f814610ae3578163536fff6c14610aa457816353989a3014610a7c5781635c975abb14610a575781635d3a3c4b1461091f57816360c924721461089d57816368caa9801461087d578163778f6d301461085d578163779e306b1461083d5781637bd1bb141461081d5781637f69f09e146107ed578163a126d6011461079d578163a329dc571461077d578163aa6db8571461075d578163ae3302c21461073d578163b137ac231461071d578163ba09473c14610625578163cabb052f14610605578163da92a9261461057e578163daba4c141461055e578163de5f8d9314610502578163e911e15a146104e2578163eb1c6e6b1461041357508063ee17c0cb1461026a578063f851a4401461023e5763fcc55e58146101a657600080fd5b3461023a578160031936011261023a576101be610cc8565b90602435918215158093036102365784546001600160a01b039290831633036102295750916020917f100c9fd652c7b273c9266f92f22ac2352eb8d7232013ac0439e9066a9227f3699316938486526001835280862060ff1981541660ff841617905551908152a280f35b84516282b42960e81b8152fd5b8480fd5b8280fd5b505034610266578160031936011261026657905490516001600160a01b039091168152602090f35b5080fd5b50903461023a57602036600319011261023a57813591338452600160205260ff8285205416156104065761029c611299565b8383126102e757505060125481818111156102d6575050816012555b6102c5600a549182610d5a565b9081116102d0575080f35b600a5580f35b6102df91611259565b6012556102b8565b9091600160ff1b81146103f357610302908403601254610d5a565b8060125582600954918281116103b6575b505050600a54906103248280611259565b906064820291808304606414901517156103a35782156103905750049060085491828111610353575b50505080f35b7f33e18239b08665edc3d00d010d4c93e1ebdb0b567672b84a9168f7a097b750839282519182526020820152a1610388611266565b38808061034d565b634e487b7160e01b855260129052602484fd5b634e487b7160e01b855260119052602484fd5b7f3f15b52e89a824a0522c27d24254391a792e59bcb46d747aed89909ed7767ebc9282519182526020820152a16103eb611266565b388281610313565b634e487b7160e01b845260118252602484fd5b90516282b42960e81b8152fd5b9150503461023a578260031936011261023a576101009281610433610d19565b82815282602082015282858201528260608201528260808201528260a08201528260c0820152015260055491600654906007549060085460095490600b5492600c5494600d549688610483610d19565b8b815260208101928352848101938452606081019586526080810196875260a0810197885260c08101988952019788528251998a525160208a015251908801525160608701525160808601525160a08501525160c08401525190820152f35b505050346102665781600319360112610266576020906013549051908152f35b5050903461023a578260031936011261023a5782546001600160a01b031633036105525782806003557f749ce304ab81145be90b787a7777d030c801b4cfd19e6b30df21973a54ec004c8180a180f35b516282b42960e81b8152fd5b50505034610266578160031936011261026657602090600f549051908152f35b828585346102665760603660031901126102665782356024359160443594338552600160205260ff82862054161561040657507f3a088c3baec5d905f4d78e57f7980b31de7571f47b2ec6ad839e915404a72bd493946105ff9183600e5584600f558160105551938493846040919493926060820195825260208201520152565b0390a180f35b50505034610266578160031936011261026657602090600b549051908152f35b849150833461023a5761010091826003193601126107195783546001600160a01b0316330361070a57807ff25c1e5390de5a4681e2251896f5ea9c92b020dbec80846751b11449cc41f454949561067a610d19565b903593848252602435908160208401526044358082850152606435908160608601526084359283608087015260a435948560a088015260c435968760c082015260e435998a910152896005558060065582600755836008558460095585600b5586600c5588600d558151998a5260208a01528801526060870152608086015260a085015260c0840152820152a180f35b81516282b42960e81b81528590fd5b8380fd5b505050346102665781600319360112610266576020906010549051908152f35b505050346102665781600319360112610266576020906007549051908152f35b505050346102665781600319360112610266576020906012549051908152f35b505050346102665781600319360112610266576020906005549051908152f35b50503461023a57602036600319011261023a57803591338452600160205260ff81852054161561055257505060115490818111156107de5750508060115580f35b6107e791611259565b60115580f35b5050903461023a578260031936011261023a5782546001600160a01b031633036105525782806012554260135580f35b505050346102665781600319360112610266576020906003549051908152f35b505050346102665781600319360112610266576020906009549051908152f35b50505034610266578160031936011261026657602090600a549051908152f35b505050346102665781600319360112610266576020906008549051908152f35b50503461023a578160031936011261023a578254813591906001600160a01b0316330361091257600382116108de5750825260146020526024359082205580f35b606490602084519162461bcd60e51b8352820152600e60248201526d496e76616c696420726567696d6560901b6044820152fd5b82516282b42960e81b8152fd5b828585346102665760c09136600319018381126102665760a013610a5457610945610ce3565b918183528160606020948186820152828482015201523382526001835260ff818320541615610a465760ff60025416610a3757610986600354865490610d5a565b4210610a255761099760a435610d99565b91815195848752835190600a821015610a1257509184928794929585015282820151946080828601528551938460a0870152815b8581106109fc5750508495508684606095960101528101518285015201516080830152601f80199101168101030190f35b8088018201518a82018a015289965081016109cb565b634e487b7160e01b835260219052602482fd5b51600162fc891960e01b031981528490fd5b5163ab35696f60e01b81528490fd5b516282b42960e81b81528490fd5b80fd5b5050503461026657816003193601126102665760209060ff6002541690519015158152f35b50503461023a57602036600319011261023a5760209282913581526014845220549051908152f35b505050346102665760203660031901126102665760209160ff9082906001600160a01b03610ad0610cc8565b1681526001855220541690519015158152f35b50503461023a578260031936011261023a5760209250549051908152f35b50509134610a545780600319360112610a545750610b26602092600354905490610d5a565b42109051908152f35b50505034610266578160031936011261026657602090600c549051908152f35b50505034610266578160031936011261026657602090600e549051908152f35b505050346102665781600319360112610266576020906006549051908152f35b5050903461023a57602036600319011261023a5782546001600160a01b03163303610552575080359055610bc1611266565b80f35b5050903461023a578260031936011261023a5760c0925060115491600e5491600f5460105491610bfc60125494600354905490610d5a565b421094815196875260208701528501526060840152608083015260a0820152f35b5050903461023a57602036600319011261023a578135918215158093036107195783546001600160a01b0316330361040657507f31311016d7204faff81880133e3db244ae8a8b9ce15e83e2432258226d15f9429160209160ff196002541660ff83161760025551908152a180f35b505050346102665781600319360112610266576020906011549051908152f35b859034610266578160031936011261026657602090600d548152f35b600435906001600160a01b0382168203610cde57565b600080fd5b604051906080820182811067ffffffffffffffff821117610d0357604052565b634e487b7160e01b600052604160045260246000fd5b60405190610100820182811067ffffffffffffffff821117610d0357604052565b604051906040820182811067ffffffffffffffff821117610d0357604052565b91908201809211610d6757565b634e487b7160e01b600052601160045260246000fd5b91909160008382019384129112908015821691151617610d6757565b90610da2611299565b600091825260209160148352604090818120546064359080821161119f575060115490610dcf8183610d5a565b60065480911161111457506084356007548082116110865750506024359083821380611070575b610fc1576044359284841380610fab575b610f02577f3a088c3baec5d905f4d78e57f7980b31de7571f47b2ec6ad839e915404a72bd49392610e3e610e5693610e4993610d5a565b601155600f54610d7d565b9182600f55601054610d7d565b80601055610e8c610e6b600435600e54610d7d565b9182600e558651938493846040919493926060820195825260208201520152565b0390a18151818152828582015281838201526000805160206112b883398151915260603392a2610eba610ce3565b9181835280518581019581871067ffffffffffffffff881117610eee57839495968352838252850152830152606082015290565b634e487b7160e01b84526041600452602484fd5b50505090508193929351600681528284820152601683820152750accacec240caf0e0dee6eae4ca40e8dede40d0d2ced60531b60608201526000805160206112b883398151915260803392a2610f5d600c5491601054610d7d565b91610f66610ce3565b9360068552610f73610d3a565b90601b82527f56656761206578706f737572652065786365656473206c696d6974000000000081830152850152830152606082015290565b50610fb884601054610d7d565b600c5412610e07565b5091505081939293516006815282848201526017838201527f47616d6d61206578706f7375726520746f6f206869676800000000000000000060608201526000805160206112b883398151915260803392a2611022600b5491600f54610d7d565b9161102b610ce3565b9360068552611038610d3a565b90601c82527f47616d6d61206578706f737572652065786365656473206c696d69740000000081830152850152830152606082015290565b5061107d82600f54610d7d565b600b5412610df6565b935093915050809493945160038152818582015260118282015270098caeccae4c2ceca40e8dede40d0d2ced607b1b60608201526000805160206112b883398151915260803392a26110d6610ce3565b93600385526110e3610d3a565b90601682527513195d995c9859d948195e18d959591cc81b1a5b5a5d60521b81830152850152830152606082015290565b92506111729084929496959651946002865283878701526019848701527f45786365656473206d6178206f70656e206578706f7375726500000000000000958660608201526000805160206112b883398151915260803392a2610d5a565b9261117b610ce3565b9460028652611188610d3a565b916019835281830152850152830152606082015290565b9183919395949551946001865282818701526022838701527f506f736974696f6e2073697a65206578636565647320726567696d65206c696d95866060820152611a5d60f21b908160808201526000805160206112b883398151915260a03392a2611208610ce3565b9660018852845193606085019085821067ffffffffffffffff83111761124557508552602284528284015283830152850152830152606082015290565b634e487b7160e01b81526041600452602490fd5b91908203918211610d6757565b426003557fb93e15598c0191b5e8ad4033b4bfb998a7c8ba85d6b77f9dce086455bd2e8e226020600454604051908152a1565b620151808060135404904204116112ac57565b60006012554260135556fe06c6beda28bdaa8b1aa44779cd4d35de031e4989151adfefec8f8cd9c50b9c89a2646970667358221220580f89e114d016f7026df49c3506142771cbf4cc4285b4576612895f7163b54664736f6c63430008140033",
+  "deployedBytecode": "0x6080604081815260048036101561001557600080fd5b60009260e08435811c918263127309e114610cac5750816315ef6c7b14610c8c57816316c38b3c14610c1d578163183e79a314610bc45781631cbace8714610b8f578163256789b714610b6f57816330c6148714610b4f578163322c97b914610b2f57816332941ecb14610b015781634391d4f814610ae3578163536fff6c14610aa457816353989a3014610a7c5781635c975abb14610a575781635d3a3c4b1461091f57816360c924721461089d57816368caa9801461087d578163778f6d301461085d578163779e306b1461083d5781637bd1bb141461081d5781637f69f09e146107ed578163a126d6011461079d578163a329dc571461077d578163aa6db8571461075d578163ae3302c21461073d578163b137ac231461071d578163ba09473c14610625578163cabb052f14610605578163da92a9261461057e578163daba4c141461055e578163de5f8d9314610502578163e911e15a146104e2578163eb1c6e6b1461041357508063ee17c0cb1461026a578063f851a4401461023e5763fcc55e58146101a657600080fd5b3461023a578160031936011261023a576101be610cc8565b90602435918215158093036102365784546001600160a01b039290831633036102295750916020917f100c9fd652c7b273c9266f92f22ac2352eb8d7232013ac0439e9066a9227f3699316938486526001835280862060ff1981541660ff841617905551908152a280f35b84516282b42960e81b8152fd5b8480fd5b8280fd5b505034610266578160031936011261026657905490516001600160a01b039091168152602090f35b5080fd5b50903461023a57602036600319011261023a57813591338452600160205260ff8285205416156104065761029c611299565b8383126102e757505060125481818111156102d6575050816012555b6102c5600a549182610d5a565b9081116102d0575080f35b600a5580f35b6102df91611259565b6012556102b8565b9091600160ff1b81146103f357610302908403601254610d5a565b8060125582600954918281116103b6575b505050600a54906103248280611259565b906064820291808304606414901517156103a35782156103905750049060085491828111610353575b50505080f35b7f33e18239b08665edc3d00d010d4c93e1ebdb0b567672b84a9168f7a097b750839282519182526020820152a1610388611266565b38808061034d565b634e487b7160e01b855260129052602484fd5b634e487b7160e01b855260119052602484fd5b7f3f15b52e89a824a0522c27d24254391a792e59bcb46d747aed89909ed7767ebc9282519182526020820152a16103eb611266565b388281610313565b634e487b7160e01b845260118252602484fd5b90516282b42960e81b8152fd5b9150503461023a578260031936011261023a576101009281610433610d19565b82815282602082015282858201528260608201528260808201528260a08201528260c0820152015260055491600654906007549060085460095490600b5492600c5494600d549688610483610d19565b8b815260208101928352848101938452606081019586526080810196875260a0810197885260c08101988952019788528251998a525160208a015251908801525160608701525160808601525160a08501525160c08401525190820152f35b505050346102665781600319360112610266576020906013549051908152f35b5050903461023a578260031936011261023a5782546001600160a01b031633036105525782806003557f749ce304ab81145be90b787a7777d030c801b4cfd19e6b30df21973a54ec004c8180a180f35b516282b42960e81b8152fd5b50505034610266578160031936011261026657602090600f549051908152f35b828585346102665760603660031901126102665782356024359160443594338552600160205260ff82862054161561040657507f3a088c3baec5d905f4d78e57f7980b31de7571f47b2ec6ad839e915404a72bd493946105ff9183600e5584600f558160105551938493846040919493926060820195825260208201520152565b0390a180f35b50505034610266578160031936011261026657602090600b549051908152f35b849150833461023a5761010091826003193601126107195783546001600160a01b0316330361070a57807ff25c1e5390de5a4681e2251896f5ea9c92b020dbec80846751b11449cc41f454949561067a610d19565b903593848252602435908160208401526044358082850152606435908160608601526084359283608087015260a435948560a088015260c435968760c082015260e435998a910152896005558060065582600755836008558460095585600b5586600c5588600d558151998a5260208a01528801526060870152608086015260a085015260c0840152820152a180f35b81516282b42960e81b81528590fd5b8380fd5b505050346102665781600319360112610266576020906010549051908152f35b505050346102665781600319360112610266576020906007549051908152f35b505050346102665781600319360112610266576020906012549051908152f35b505050346102665781600319360112610266576020906005549051908152f35b50503461023a57602036600319011261023a57803591338452600160205260ff81852054161561055257505060115490818111156107de5750508060115580f35b6107e791611259565b60115580f35b5050903461023a578260031936011261023a5782546001600160a01b031633036105525782806012554260135580f35b505050346102665781600319360112610266576020906003549051908152f35b505050346102665781600319360112610266576020906009549051908152f35b50505034610266578160031936011261026657602090600a549051908152f35b505050346102665781600319360112610266576020906008549051908152f35b50503461023a578160031936011261023a578254813591906001600160a01b0316330361091257600382116108de5750825260146020526024359082205580f35b606490602084519162461bcd60e51b8352820152600e60248201526d496e76616c696420726567696d6560901b6044820152fd5b82516282b42960e81b8152fd5b828585346102665760c09136600319018381126102665760a013610a5457610945610ce3565b918183528160606020948186820152828482015201523382526001835260ff818320541615610a465760ff60025416610a3757610986600354865490610d5a565b4210610a255761099760a435610d99565b91815195848752835190600a821015610a1257509184928794929585015282820151946080828601528551938460a0870152815b8581106109fc5750508495508684606095960101528101518285015201516080830152601f80199101168101030190f35b8088018201518a82018a015289965081016109cb565b634e487b7160e01b835260219052602482fd5b51600162fc891960e01b031981528490fd5b5163ab35696f60e01b81528490fd5b516282b42960e81b81528490fd5b80fd5b5050503461026657816003193601126102665760209060ff6002541690519015158152f35b50503461023a57602036600319011261023a5760209282913581526014845220549051908152f35b505050346102665760203660031901126102665760209160ff9082906001600160a01b03610ad0610cc8565b1681526001855220541690519015158152f35b50503461023a578260031936011261023a5760209250549051908152f35b50509134610a545780600319360112610a545750610b26602092600354905490610d5a565b42109051908152f35b50505034610266578160031936011261026657602090600c549051908152f35b50505034610266578160031936011261026657602090600e549051908152f35b505050346102665781600319360112610266576020906006549051908152f35b5050903461023a57602036600319011261023a5782546001600160a01b03163303610552575080359055610bc1611266565b80f35b5050903461023a578260031936011261023a5760c0925060115491600e5491600f5460105491610bfc60125494600354905490610d5a565b421094815196875260208701528501526060840152608083015260a0820152f35b5050903461023a57602036600319011261023a578135918215158093036107195783546001600160a01b0316330361040657507f31311016d7204faff81880133e3db244ae8a8b9ce15e83e2432258226d15f9429160209160ff196002541660ff83161760025551908152a180f35b505050346102665781600319360112610266576020906011549051908152f35b859034610266578160031936011261026657602090600d548152f35b600435906001600160a01b0382168203610cde57565b600080fd5b604051906080820182811067ffffffffffffffff821117610d0357604052565b634e487b7160e01b600052604160045260246000fd5b60405190610100820182811067ffffffffffffffff821117610d0357604052565b604051906040820182811067ffffffffffffffff821117610d0357604052565b91908201809211610d6757565b634e487b7160e01b600052601160045260246000fd5b91909160008382019384129112908015821691151617610d6757565b90610da2611299565b600091825260209160148352604090818120546064359080821161119f575060115490610dcf8183610d5a565b60065480911161111457506084356007548082116110865750506024359083821380611070575b610fc1576044359284841380610fab575b610f02577f3a088c3baec5d905f4d78e57f7980b31de7571f47b2ec6ad839e915404a72bd49392610e3e610e5693610e4993610d5a565b601155600f54610d7d565b9182600f55601054610d7d565b80601055610e8c610e6b600435600e54610d7d565b9182600e558651938493846040919493926060820195825260208201520152565b0390a18151818152828582015281838201526000805160206112b883398151915260603392a2610eba610ce3565b9181835280518581019581871067ffffffffffffffff881117610eee57839495968352838252850152830152606082015290565b634e487b7160e01b84526041600452602484fd5b50505090508193929351600681528284820152601683820152750accacec240caf0e0dee6eae4ca40e8dede40d0d2ced60531b60608201526000805160206112b883398151915260803392a2610f5d600c5491601054610d7d565b91610f66610ce3565b9360068552610f73610d3a565b90601b82527f56656761206578706f737572652065786365656473206c696d6974000000000081830152850152830152606082015290565b50610fb884601054610d7d565b600c5412610e07565b5091505081939293516006815282848201526017838201527f47616d6d61206578706f7375726520746f6f206869676800000000000000000060608201526000805160206112b883398151915260803392a2611022600b5491600f54610d7d565b9161102b610ce3565b9360068552611038610d3a565b90601c82527f47616d6d61206578706f737572652065786365656473206c696d69740000000081830152850152830152606082015290565b5061107d82600f54610d7d565b600b5412610df6565b935093915050809493945160038152818582015260118282015270098caeccae4c2ceca40e8dede40d0d2ced607b1b60608201526000805160206112b883398151915260803392a26110d6610ce3565b93600385526110e3610d3a565b90601682527513195d995c9859d948195e18d959591cc81b1a5b5a5d60521b81830152850152830152606082015290565b92506111729084929496959651946002865283878701526019848701527f45786365656473206d6178206f70656e206578706f7375726500000000000000958660608201526000805160206112b883398151915260803392a2610d5a565b9261117b610ce3565b9460028652611188610d3a565b916019835281830152850152830152606082015290565b9183919395949551946001865282818701526022838701527f506f736974696f6e2073697a65206578636565647320726567696d65206c696d95866060820152611a5d60f21b908160808201526000805160206112b883398151915260a03392a2611208610ce3565b9660018852845193606085019085821067ffffffffffffffff83111761124557508552602284528284015283830152850152830152606082015290565b634e487b7160e01b81526041600452602490fd5b91908203918211610d6757565b426003557fb93e15598c0191b5e8ad4033b4bfb998a7c8ba85d6b77f9dce086455bd2e8e226020600454604051908152a1565b620151808060135404904204116112ac57565b60006012554260135556fe06c6beda28bdaa8b1aa44779cd4d35de031e4989151adfefec8f8cd9c50b9c89a2646970667358221220580f89e114d016f7026df49c3506142771cbf4cc4285b4576612895f7163b54664736f6c63430008140033",
+  "devdoc": {
+    "details": "Implements position limits, drawdown stops, and circuit breakers",
+    "kind": "dev",
+    "methods": {
+      "checkTrade((int256,int256,int256,uint256,uint256),uint256)": {
+        "params": {
+          "tradePosition": "Position risk of the trade",
+          "volatilityRegime": "Current volatility regime (0-3)"
+        }
+      },
+      "recordPnL(int256)": {
+        "params": {
+          "realizedPnL": "Positive for profit, negative for loss (as signed int)"
+        }
+      }
+    },
+    "title": "RiskManager",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {
+      "admin()": {
+        "notice": "Risk admin"
+      },
+      "authorizedCallers(address)": {
+        "notice": "Addresses authorized to query risk checks"
+      },
+      "checkTrade((int256,int256,int256,uint256,uint256),uint256)": {
+        "notice": "Check if a trade is allowed under risk limits"
+      },
+      "circuitBreakerDuration()": {
+        "notice": "Circuit breaker duration"
+      },
+      "circuitBreakerTime()": {
+        "notice": "Circuit breaker triggered timestamp"
+      },
+      "closePosition(uint256)": {
+        "notice": "Close position and reduce exposure"
+      },
+      "getRiskLimits()": {
+        "notice": "Get current risk limits"
+      },
+      "getRiskState()": {
+        "notice": "Get current risk state"
+      },
+      "isCircuitBreakerActive()": {
+        "notice": "Check if circuit breaker is active"
+      },
+      "paused()": {
+        "notice": "Emergency pause state"
+      },
+      "recordPnL(int256)": {
+        "notice": "Record realized PnL"
+      },
+      "updateGreeks(int256,int256,int256)": {
+        "notice": "Update current Greeks (for hedging)"
+      }
+    },
+    "notice": "Institutional-grade risk controls for Squeeth arbitrage",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 682,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "admin",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 687,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "authorizedCallers",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_mapping(t_address,t_bool)"
+      },
+      {
+        "astId": 690,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "paused",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_bool"
+      },
+      {
+        "astId": 693,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "circuitBreakerTime",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 696,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "circuitBreakerDuration",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 698,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "maxPositionSize",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 700,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "maxOpenExposure",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 702,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "maxLeverage",
+        "offset": 0,
+        "slot": "7",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 704,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "maxDrawdown",
+        "offset": 0,
+        "slot": "8",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 706,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "dailyLossLimit",
+        "offset": 0,
+        "slot": "9",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 708,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "peakEquity",
+        "offset": 0,
+        "slot": "10",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 710,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "maxGamma",
+        "offset": 0,
+        "slot": "11",
+        "type": "t_int256"
+      },
+      {
+        "astId": 712,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "maxVega",
+        "offset": 0,
+        "slot": "12",
+        "type": "t_int256"
+      },
+      {
+        "astId": 714,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "maxDelta",
+        "offset": 0,
+        "slot": "13",
+        "type": "t_int256"
+      },
+      {
+        "astId": 716,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "currentDelta",
+        "offset": 0,
+        "slot": "14",
+        "type": "t_int256"
+      },
+      {
+        "astId": 718,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "currentGamma",
+        "offset": 0,
+        "slot": "15",
+        "type": "t_int256"
+      },
+      {
+        "astId": 720,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "currentVega",
+        "offset": 0,
+        "slot": "16",
+        "type": "t_int256"
+      },
+      {
+        "astId": 722,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "currentExposure",
+        "offset": 0,
+        "slot": "17",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 724,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "dailyPnL",
+        "offset": 0,
+        "slot": "18",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 726,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "dayStartTimestamp",
+        "offset": 0,
+        "slot": "19",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 730,
+        "contract": "contracts/RiskManager.sol:RiskManager",
+        "label": "regimeMaxPosition",
+        "offset": 0,
+        "slot": "20",
+        "type": "t_mapping(t_uint256,t_uint256)"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_int256": {
+        "encoding": "inplace",
+        "label": "int256",
+        "numberOfBytes": "32"
+      },
+      "t_mapping(t_address,t_bool)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => bool)",
+        "numberOfBytes": "32",
+        "value": "t_bool"
+      },
+      "t_mapping(t_uint256,t_uint256)": {
+        "encoding": "mapping",
+        "key": "t_uint256",
+        "label": "mapping(uint256 => uint256)",
+        "numberOfBytes": "32",
+        "value": "t_uint256"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}

@@ -1,0 +1,860 @@
+{
+  "address": "0xa7da116b72a7db4875D52a424da2963082647987",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_squeethPool",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_ethPool",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_riskManager",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_volatilityOracle",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_maxPositionSize",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_cooldownPeriod",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "ContractPaused",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "CooldownNotMet",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "DeadlineExceeded",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidSignal",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "OracleStale",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "RiskLimitExceeded",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "SlippageExceeded",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "Unauthorized",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "paused",
+          "type": "bool"
+        }
+      ],
+      "name": "PausedUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "int256",
+          "name": "oldPosition",
+          "type": "int256"
+        },
+        {
+          "indexed": false,
+          "internalType": "int256",
+          "name": "newPosition",
+          "type": "int256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "name": "PositionUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "metric",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "currentValue",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "limit",
+          "type": "uint256"
+        }
+      ],
+      "name": "RiskLimitBreached",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "signalHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "enum SqueethArbExecutor.TradeType",
+          "name": "tradeType",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "quantity",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "name": "SignalReceived",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "signalHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "enum SqueethArbExecutor.TradeType",
+          "name": "tradeType",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "executedQuantity",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "avgPrice",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "totalCost",
+          "type": "uint256"
+        }
+      ],
+      "name": "TradeExecuted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "signalHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "reason",
+          "type": "string"
+        }
+      ],
+      "name": "TradeFailed",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "cooldownPeriod",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "currentPosition",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "",
+          "type": "int256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "emergencyClose",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "ethPool",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "enum SqueethArbExecutor.TradeType",
+              "name": "tradeType",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint256",
+              "name": "quantity",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxSlippage",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "deadline",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "signalHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct SqueethArbExecutor.TradeSignal",
+          "name": "signal",
+          "type": "tuple"
+        }
+      ],
+      "name": "executeSignal",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bool",
+              "name": "success",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint256",
+              "name": "executedQuantity",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "avgPrice",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "totalCost",
+              "type": "uint256"
+            },
+            {
+              "internalType": "string",
+              "name": "reason",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct SqueethArbExecutor.TradeResult",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getPositionDetails",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "position",
+          "type": "int256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "maxPosition",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "timeUntilCooldown",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "lastSignalTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxPositionSize",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "paused",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "riskManager",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_cooldownPeriod",
+          "type": "uint256"
+        }
+      ],
+      "name": "setCooldownPeriod",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_maxPositionSize",
+          "type": "uint256"
+        }
+      ],
+      "name": "setMaxPositionSize",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "_paused",
+          "type": "bool"
+        }
+      ],
+      "name": "setPaused",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_riskManager",
+          "type": "address"
+        }
+      ],
+      "name": "setRiskManager",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_signalCaller",
+          "type": "address"
+        }
+      ],
+      "name": "setSignalCaller",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_volatilityOracle",
+          "type": "address"
+        }
+      ],
+      "name": "setVolatilityOracle",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "signalCaller",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "enum SqueethArbExecutor.TradeType",
+              "name": "tradeType",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint256",
+              "name": "quantity",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxSlippage",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "deadline",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "signalHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct SqueethArbExecutor.TradeSignal",
+          "name": "signal",
+          "type": "tuple"
+        }
+      ],
+      "name": "simulateTrade",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bool",
+              "name": "success",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint256",
+              "name": "executedQuantity",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "avgPrice",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "totalCost",
+              "type": "uint256"
+            },
+            {
+              "internalType": "string",
+              "name": "reason",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct SqueethArbExecutor.TradeResult",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "squeethPool",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalTrades",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "volatilityOracle",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x64da71a53ccc13d435cf411e4b79460a38025ce67dac78ca1302e6f3add49355",
+  "receipt": {
+    "to": null,
+    "from": "0x5038d5Ad678b12F4B1824B8299F7f69d397cc039",
+    "contractAddress": "0xa7da116b72a7db4875D52a424da2963082647987",
+    "transactionIndex": 73,
+    "gasUsed": "897385",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x05bfd4429f1d210bd4b9f6df3130a92feba4a4d573fde3ba0848243846797dcd",
+    "transactionHash": "0x64da71a53ccc13d435cf411e4b79460a38025ce67dac78ca1302e6f3add49355",
+    "logs": [],
+    "blockNumber": 10712201,
+    "cumulativeGasUsed": "26837118",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0x0000000000000000000000000000000000000000",
+    "0x0000000000000000000000000000000000000000",
+    "0x82646884d0e549041c19666B091aAf9625cE976b",
+    "0xD9e3c3dFe9872454F35Bd567c1A267C35FE0BbAd",
+    "100000000000000000000",
+    60
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "d3e924cfe18277cd1a075aa00e7db1bd",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_squeethPool\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_ethPool\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_riskManager\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_volatilityOracle\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"_maxPositionSize\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"_cooldownPeriod\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"ContractPaused\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"CooldownNotMet\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"DeadlineExceeded\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidSignal\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"OracleStale\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"RiskLimitExceeded\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"SlippageExceeded\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"Unauthorized\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"paused\",\"type\":\"bool\"}],\"name\":\"PausedUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"int256\",\"name\":\"oldPosition\",\"type\":\"int256\"},{\"indexed\":false,\"internalType\":\"int256\",\"name\":\"newPosition\",\"type\":\"int256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"}],\"name\":\"PositionUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"metric\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"currentValue\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"limit\",\"type\":\"uint256\"}],\"name\":\"RiskLimitBreached\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"signalHash\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"enum SqueethArbExecutor.TradeType\",\"name\":\"tradeType\",\"type\":\"uint8\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"quantity\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"}],\"name\":\"SignalReceived\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"signalHash\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"enum SqueethArbExecutor.TradeType\",\"name\":\"tradeType\",\"type\":\"uint8\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"executedQuantity\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"avgPrice\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"totalCost\",\"type\":\"uint256\"}],\"name\":\"TradeExecuted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"signalHash\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"reason\",\"type\":\"string\"}],\"name\":\"TradeFailed\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"cooldownPeriod\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"currentPosition\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"\",\"type\":\"int256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"emergencyClose\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"ethPool\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"enum SqueethArbExecutor.TradeType\",\"name\":\"tradeType\",\"type\":\"uint8\"},{\"internalType\":\"uint256\",\"name\":\"quantity\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxSlippage\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"deadline\",\"type\":\"uint256\"},{\"internalType\":\"bytes32\",\"name\":\"signalHash\",\"type\":\"bytes32\"}],\"internalType\":\"struct SqueethArbExecutor.TradeSignal\",\"name\":\"signal\",\"type\":\"tuple\"}],\"name\":\"executeSignal\",\"outputs\":[{\"components\":[{\"internalType\":\"bool\",\"name\":\"success\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"executedQuantity\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"avgPrice\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"totalCost\",\"type\":\"uint256\"},{\"internalType\":\"string\",\"name\":\"reason\",\"type\":\"string\"}],\"internalType\":\"struct SqueethArbExecutor.TradeResult\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getPositionDetails\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"position\",\"type\":\"int256\"},{\"internalType\":\"uint256\",\"name\":\"maxPosition\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"timeUntilCooldown\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"lastSignalTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"maxPositionSize\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"paused\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"riskManager\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_cooldownPeriod\",\"type\":\"uint256\"}],\"name\":\"setCooldownPeriod\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_maxPositionSize\",\"type\":\"uint256\"}],\"name\":\"setMaxPositionSize\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"_paused\",\"type\":\"bool\"}],\"name\":\"setPaused\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_riskManager\",\"type\":\"address\"}],\"name\":\"setRiskManager\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_signalCaller\",\"type\":\"address\"}],\"name\":\"setSignalCaller\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_volatilityOracle\",\"type\":\"address\"}],\"name\":\"setVolatilityOracle\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"signalCaller\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"enum SqueethArbExecutor.TradeType\",\"name\":\"tradeType\",\"type\":\"uint8\"},{\"internalType\":\"uint256\",\"name\":\"quantity\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"maxSlippage\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"deadline\",\"type\":\"uint256\"},{\"internalType\":\"bytes32\",\"name\":\"signalHash\",\"type\":\"bytes32\"}],\"internalType\":\"struct SqueethArbExecutor.TradeSignal\",\"name\":\"signal\",\"type\":\"tuple\"}],\"name\":\"simulateTrade\",\"outputs\":[{\"components\":[{\"internalType\":\"bool\",\"name\":\"success\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"executedQuantity\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"avgPrice\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"totalCost\",\"type\":\"uint256\"},{\"internalType\":\"string\",\"name\":\"reason\",\"type\":\"string\"}],\"internalType\":\"struct SqueethArbExecutor.TradeResult\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"squeethPool\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalTrades\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"volatilityOracle\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Receives off-chain signals and executes trades with safety checks\",\"kind\":\"dev\",\"methods\":{\"executeSignal((uint8,uint256,uint256,uint256,bytes32))\":{\"params\":{\"signal\":\"The trade signal to execute\"}}},\"title\":\"SqueethArbExecutor\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"cooldownPeriod()\":{\"notice\":\"Minimum time between signals (anti-spam)\"},\"currentPosition()\":{\"notice\":\"Current position (positive = long, negative = short)\"},\"emergencyClose()\":{\"notice\":\"Emergency close all positions\"},\"ethPool()\":{\"notice\":\"ETH/USDC pool for hedging\"},\"executeSignal((uint8,uint256,uint256,uint256,bytes32))\":{\"notice\":\"Execute an arbitrage signal\"},\"getPositionDetails()\":{\"notice\":\"Get current position details\"},\"lastSignalTime()\":{\"notice\":\"Last signal timestamp\"},\"maxPositionSize()\":{\"notice\":\"Maximum position size\"},\"owner()\":{\"notice\":\"Owner/admin of the contract\"},\"paused()\":{\"notice\":\"Whether the contract is paused\"},\"riskManager()\":{\"notice\":\"Risk manager contract\"},\"signalCaller()\":{\"notice\":\"Approved signal caller\"},\"simulateTrade((uint8,uint256,uint256,uint256,bytes32))\":{\"notice\":\"Simulate trade execution (gas-free preview)\"},\"squeethPool()\":{\"notice\":\"Squeeth pool address\"},\"totalTrades()\":{\"notice\":\"Total executed trades\"},\"volatilityOracle()\":{\"notice\":\"Volatility oracle contract\"}},\"notice\":\"Executes arbitrage trades for Squeeth power perpetuals\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/SqueethArbExecutor.sol\":\"SqueethArbExecutor\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"contracts/SqueethArbExecutor.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.20;\\n\\n/**\\n * @title SqueethArbExecutor\\n * @notice Executes arbitrage trades for Squeeth power perpetuals\\n * @dev Receives off-chain signals and executes trades with safety checks\\n */\\ncontract SqueethArbExecutor {\\n    // ========================================================================\\n    // State Variables\\n    // ========================================================================\\n\\n    /// @notice Owner/admin of the contract\\n    address public owner;\\n\\n    /// @notice Approved signal caller\\n    address public signalCaller;\\n\\n    /// @notice Squeeth pool address\\n    address public squeethPool;\\n\\n    /// @notice ETH/USDC pool for hedging\\n    address public ethPool;\\n\\n    /// @notice Risk manager contract\\n    address public riskManager;\\n\\n    /// @notice Volatility oracle contract\\n    address public volatilityOracle;\\n\\n    /// @notice Minimum time between signals (anti-spam)\\n    uint256 public cooldownPeriod;\\n\\n    /// @notice Last signal timestamp\\n    uint256 public lastSignalTime;\\n\\n    /// @notice Maximum position size\\n    uint256 public maxPositionSize;\\n\\n    /// @notice Current position (positive = long, negative = short)\\n    int256 public currentPosition;\\n\\n    /// @notice Total executed trades\\n    uint256 public totalTrades;\\n\\n    /// @notice Whether the contract is paused\\n    bool public paused;\\n\\n    // ========================================================================\\n    // Enums & Structs\\n    // ========================================================================\\n\\n    enum TradeType { OPEN_LONG, OPEN_SHORT, CLOSE_LONG, CLOSE_SHORT }\\n\\n    struct TradeSignal {\\n        TradeType tradeType;\\n        uint256 quantity;\\n        uint256 maxSlippage;\\n        uint256 deadline;\\n        bytes32 signalHash;\\n    }\\n\\n    struct TradeResult {\\n        bool success;\\n        uint256 executedQuantity;\\n        uint256 avgPrice;\\n        uint256 totalCost;\\n        string reason;\\n    }\\n\\n    // ========================================================================\\n    // Events\\n    // ========================================================================\\n\\n    event SignalReceived(\\n        bytes32 indexed signalHash,\\n        TradeType tradeType,\\n        uint256 quantity,\\n        uint256 timestamp\\n    );\\n\\n    event TradeExecuted(\\n        bytes32 indexed signalHash,\\n        TradeType tradeType,\\n        uint256 executedQuantity,\\n        uint256 avgPrice,\\n        uint256 totalCost\\n    );\\n\\n    event TradeFailed(\\n        bytes32 indexed signalHash,\\n        string reason\\n    );\\n\\n    event PositionUpdated(\\n        int256 oldPosition,\\n        int256 newPosition,\\n        uint256 timestamp\\n    );\\n\\n    event RiskLimitBreached(\\n        string metric,\\n        uint256 currentValue,\\n        uint256 limit\\n    );\\n\\n    event PausedUpdated(bool paused);\\n\\n    // ========================================================================\\n    // Errors\\n    // ========================================================================\\n\\n    error Unauthorized();\\n    error ContractPaused();\\n    error InvalidSignal();\\n    error CooldownNotMet();\\n    error RiskLimitExceeded();\\n    error OracleStale();\\n    error SlippageExceeded();\\n    error DeadlineExceeded();\\n\\n    // ========================================================================\\n    // Modifiers\\n    // ========================================================================\\n\\n    modifier onlyOwner() {\\n        if (msg.sender != owner) revert Unauthorized();\\n        _;\\n    }\\n\\n    modifier onlySignalCaller() {\\n        if (msg.sender != signalCaller) revert Unauthorized();\\n        _;\\n    }\\n\\n    modifier whenNotPaused() {\\n        if (paused) revert ContractPaused();\\n        _;\\n    }\\n\\n    // ========================================================================\\n    // Constructor\\n    // ========================================================================\\n\\n    constructor(\\n        address _squeethPool,\\n        address _ethPool,\\n        address _riskManager,\\n        address _volatilityOracle,\\n        uint256 _maxPositionSize,\\n        uint256 _cooldownPeriod\\n    ) {\\n        owner = msg.sender;\\n        signalCaller = msg.sender;\\n        squeethPool = _squeethPool;\\n        ethPool = _ethPool;\\n        riskManager = _riskManager;\\n        volatilityOracle = _volatilityOracle;\\n        maxPositionSize = _maxPositionSize;\\n        cooldownPeriod = _cooldownPeriod;\\n        paused = false;\\n    }\\n\\n    // ========================================================================\\n    // External Functions\\n    // ========================================================================\\n\\n    /**\\n     * @notice Execute an arbitrage signal\\n     * @param signal The trade signal to execute\\n     */\\n    function executeSignal(\\n        TradeSignal calldata signal\\n    ) external onlySignalCaller whenNotPaused returns (TradeResult memory) {\\n        // Check cooldown\\n        if (block.timestamp < lastSignalTime + cooldownPeriod) {\\n            revert CooldownNotMet();\\n        }\\n\\n        // Validate signal\\n        if (!_validateSignal(signal)) {\\n            emit TradeFailed(signal.signalHash, \\\"Invalid signal\\\");\\n            return TradeResult({\\n                success: false,\\n                executedQuantity: 0,\\n                avgPrice: 0,\\n                totalCost: 0,\\n                reason: \\\"Invalid signal\\\"\\n            });\\n        }\\n\\n        // Check oracle freshness\\n        if (!_isOracleFresh()) {\\n            revert OracleStale();\\n        }\\n\\n        // Check risk limits\\n        if (!_checkRiskLimits(signal)) {\\n            emit RiskLimitBreached(\\\"position\\\", uint256(currentPosition), maxPositionSize);\\n            emit TradeFailed(signal.signalHash, \\\"Risk limit exceeded\\\");\\n            return TradeResult({\\n                success: false,\\n                executedQuantity: 0,\\n                avgPrice: 0,\\n                totalCost: 0,\\n                reason: \\\"Risk limit exceeded\\\"\\n            });\\n        }\\n\\n        // Execute the trade\\n        TradeResult memory result = _executeTrade(signal);\\n\\n        if (result.success) {\\n            lastSignalTime = block.timestamp;\\n            totalTrades++;\\n            emit TradeExecuted(\\n                signal.signalHash,\\n                signal.tradeType,\\n                result.executedQuantity,\\n                result.avgPrice,\\n                result.totalCost\\n            );\\n        } else {\\n            emit TradeFailed(signal.signalHash, result.reason);\\n        }\\n\\n        return result;\\n    }\\n\\n    /**\\n     * @notice Emergency close all positions\\n     */\\n    function emergencyClose() external onlyOwner {\\n        if (currentPosition > 0) {\\n            _closeLong(uint256(currentPosition));\\n        } else if (currentPosition < 0) {\\n            _closeShort(uint256(-currentPosition));\\n        }\\n        currentPosition = 0;\\n    }\\n\\n    // ========================================================================\\n    // View Functions\\n    // ========================================================================\\n\\n    /**\\n     * @notice Get current position details\\n     */\\n    function getPositionDetails()\\n        external\\n        view\\n        returns (\\n            int256 position,\\n            uint256 maxPosition,\\n            uint256 timeUntilCooldown\\n        )\\n    {\\n        position = currentPosition;\\n        maxPosition = maxPositionSize;\\n\\n        if (block.timestamp > lastSignalTime + cooldownPeriod) {\\n            timeUntilCooldown = 0;\\n        } else {\\n            timeUntilCooldown = (lastSignalTime + cooldownPeriod) - block.timestamp;\\n        }\\n    }\\n\\n    /**\\n     * @notice Simulate trade execution (gas-free preview)\\n     */\\n    function simulateTrade(\\n        TradeSignal calldata signal\\n    ) external view returns (TradeResult memory) {\\n        if (!_validateSignal(signal)) {\\n            return TradeResult({\\n                success: false,\\n                executedQuantity: 0,\\n                avgPrice: 0,\\n                totalCost: 0,\\n                reason: \\\"Invalid signal\\\"\\n            });\\n        }\\n\\n        uint256 estimatedPrice = _getEstimatedPrice(signal.tradeType);\\n        uint256 estimatedCost = signal.quantity * estimatedPrice;\\n\\n        return TradeResult({\\n            success: true,\\n            executedQuantity: signal.quantity,\\n            avgPrice: estimatedPrice,\\n            totalCost: estimatedCost,\\n            reason: \\\"\\\"\\n        });\\n    }\\n\\n    // ========================================================================\\n    // Admin Functions\\n    // ========================================================================\\n\\n    function setPaused(bool _paused) external onlyOwner {\\n        paused = _paused;\\n        emit PausedUpdated(_paused);\\n    }\\n\\n    function setSignalCaller(address _signalCaller) external onlyOwner {\\n        signalCaller = _signalCaller;\\n    }\\n\\n    function setMaxPositionSize(uint256 _maxPositionSize) external onlyOwner {\\n        maxPositionSize = _maxPositionSize;\\n    }\\n\\n    function setCooldownPeriod(uint256 _cooldownPeriod) external onlyOwner {\\n        cooldownPeriod = _cooldownPeriod;\\n    }\\n\\n    function setRiskManager(address _riskManager) external onlyOwner {\\n        riskManager = _riskManager;\\n    }\\n\\n    function setVolatilityOracle(address _volatilityOracle) external onlyOwner {\\n        volatilityOracle = _volatilityOracle;\\n    }\\n\\n    // ========================================================================\\n    // Internal Functions\\n    // ========================================================================\\n\\n    function _validateSignal(TradeSignal calldata signal) internal view returns (bool) {\\n        return (\\n            signal.quantity > 0 &&\\n            signal.deadline > block.timestamp &&\\n            signal.maxSlippage <= 1000 // 10% max\\n        );\\n    }\\n\\n    function _isOracleFresh() internal view returns (bool) {\\n        // Check if oracle was updated recently\\n        // This would interface with the actual oracle contract\\n        return true; // Placeholder\\n    }\\n\\n    function _checkRiskLimits(TradeSignal calldata signal) internal view returns (bool) {\\n        // Check position size limits\\n        int256 newPosition = currentPosition;\\n\\n        if (signal.tradeType == TradeType.OPEN_LONG) {\\n            newPosition += int256(signal.quantity);\\n        } else if (signal.tradeType == TradeType.OPEN_SHORT) {\\n            newPosition -= int256(signal.quantity);\\n        } else if (signal.tradeType == TradeType.CLOSE_LONG) {\\n            newPosition = 0;\\n        } else if (signal.tradeType == TradeType.CLOSE_SHORT) {\\n            newPosition = 0;\\n        }\\n\\n        return abs(newPosition) <= int256(maxPositionSize);\\n    }\\n\\n    function _executeTrade(TradeSignal calldata signal) internal returns (TradeResult memory) {\\n        int256 oldPosition = currentPosition;\\n\\n        if (signal.tradeType == TradeType.OPEN_LONG) {\\n            _openLong(signal.quantity);\\n            currentPosition += int256(signal.quantity);\\n        } else if (signal.tradeType == TradeType.OPEN_SHORT) {\\n            _openShort(signal.quantity);\\n            currentPosition -= int256(signal.quantity);\\n        } else if (signal.tradeType == TradeType.CLOSE_LONG) {\\n            _closeLong(signal.quantity);\\n            currentPosition = 0;\\n        } else if (signal.tradeType == TradeType.CLOSE_SHORT) {\\n            _closeShort(signal.quantity);\\n            currentPosition = 0;\\n        }\\n\\n        emit PositionUpdated(oldPosition, currentPosition, block.timestamp);\\n\\n        return TradeResult({\\n            success: true,\\n            executedQuantity: signal.quantity,\\n            avgPrice: 0, // Would be filled by actual trade\\n            totalCost: 0,\\n            reason: \\\"\\\"\\n        });\\n    }\\n\\n    function _openLong(uint256 quantity) internal {\\n        // Actual implementation would interact with DEX\\n        // This is a scaffold\\n    }\\n\\n    function _openShort(uint256 quantity) internal {\\n        // Actual implementation would interact with DEX\\n    }\\n\\n    function _closeLong(uint256 quantity) internal {\\n        // Actual implementation would interact with DEX\\n    }\\n\\n    function _closeShort(uint256 quantity) internal {\\n        // Actual implementation would interact with DEX\\n    }\\n\\n    function _getEstimatedPrice(TradeType tradeType) internal pure returns (uint256) {\\n        // Placeholder - would query actual DEX prices\\n        return 3000 * 1e18; // $3000\\n    }\\n\\n    function abs(int256 x) internal pure returns (int256) {\\n        return x >= 0 ? x : -x;\\n    }\\n}\\n\",\"keccak256\":\"0x8a6714402a598d666b4123bbca27060b5bb7810b7cd8a592e00a4a7925df838e\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x6080346100e857601f610dba38819003918201601f19168301916001600160401b038311848410176100ed5780849260c0946040528339810103126100e85761004781610103565b9061005460208201610103565b61006060408301610103565b9061006d60608401610103565b60a060808501519401519460018060a01b031993338560005416176000553385600154161760015560018060a01b0380948180941687600254161760025516856003541617600355168360045416176004551690600554161760055560085560065560ff19600b5416600b55604051610ca290816101188239f35b600080fd5b634e487b7160e01b600052604160045260246000fd5b51906001600160a01b03821682036100e85756fe608060408181526004918236101561001657600080fd5b600092833560e01c91826304646a49146105d95750816316c38b3c1461055957816326a9c1211461052c5781632ccac1ea146104dd5781632e2ed9fa146104be57816347842663146104965781634c782f8c1461043557816355b13a4f1461040c5781635c975abb146103e857816362ca84601461039457816380ea3de1146103675781638da5cb5b1461033f5781639c78a526146102ec5781639f1e6b02146102c3578163a329dc57146102a4578163a9cc9ae914610243578163c8696232146101c457508063cd7696cc1461019c578063d17a41a51461017e578063d534d63614610160578063e275c997146101425763f16673a41461011757600080fd5b3461013e578160031936011261013e5760035490516001600160a01b039091168152602090f35b5080fd5b503461013e578160031936011261013e57602090600a549051908152f35b503461013e578160031936011261013e576020906009549051908152f35b503461013e578160031936011261013e576020906007549051908152f35b503461013e578160031936011261013e5760015490516001600160a01b039091168152602090f35b8284346102405780600319360112610240576009549160085491600754600654906101ef828261071b565b42111561020d57505060609450915b81519384526020840152820152f35b906102179161071b565b9042820391821161022d575060609450916101fe565b634e487b7160e01b815260118652602490fd5b80fd5b919050346102a057826003193601126102a05782546001600160a01b0316330361029457826009548181131561027c575b508060095580f35b818112156102745761028d90610b22565b5081610274565b516282b42960e81b8152fd5b8280fd5b50503461013e578160031936011261013e576020906008549051908152f35b50503461013e578160031936011261013e5760025490516001600160a01b039091168152602090f35b9050346102a05760203660031901126102a05780356001600160a01b03818116939184900361033b5784541633036102945750506bffffffffffffffffffffffff60a01b600554161760055580f35b8480fd5b50503461013e578160031936011261013e57905490516001600160a01b039091168152602090f35b919050346102a05760203660031901126102a05782546001600160a01b0316330361029457503560065580f35b919050346102a05760203660031901126102a05781356001600160a01b03818116929183900361033b5784541633036103da575081546001600160a01b03191617905580f35b516282b42960e81b81529050fd5b50503461013e578160031936011261013e5760209060ff600b541690519015158152f35b50503461013e578160031936011261013e5760055490516001600160a01b039091168152602090f35b8284346102405760a036600319011261024057506104516106f0565b506001546001600160a01b031633036102945760ff600b5416610489576104859061047a61073e565b905191829182610635565b0390f35b5163ab35696f60e01b8152fd5b9050346102a057826003193601126102a0575490516001600160a01b03909116815260209150f35b50503461013e5760a036600319011261013e576104859061047a610b33565b9050346102a05760203660031901126102a05780356001600160a01b03818116939184900361033b5784541633036102945750506bffffffffffffffffffffffff60a01b600154161760015580f35b919050346102a05760203660031901126102a05782546001600160a01b0316330361029457503560085580f35b919050346102a05760203660031901126102a0578135918215158093036105d55783546001600160a01b031633036105c857507f31311016d7204faff81880133e3db244ae8a8b9ce15e83e2432258226d15f9429160209160ff19600b541660ff831617600b5551908152a180f35b90516282b42960e81b8152fd5b8380fd5b84903461013e578160031936011261013e576020906006548152f35b919082519283825260005b848110610621575050826000602080949584010152601f8019910116010190565b602081830181015184830182015201610600565b60c060806106779360208452805115156020850152602081015160408501526040810151606085015260608101518285015201519160a08082015201906105f5565b90565b6040519060a0820182811067ffffffffffffffff82111761069a57604052565b634e487b7160e01b600052604160045260246000fd5b604051906040820182811067ffffffffffffffff82111761069a57604052565b604051906020820182811067ffffffffffffffff82111761069a57604052565b6106f861067a565b906000825260006020830152600060408301526000606083015260606080830152565b9190820180921161072857565b634e487b7160e01b600052601160045260246000fd5b61074d6007546006549061071b565b4210610b105761075b610bed565b15610a85576009805490816004359160048310159384610889578315908115610a435761078b9060243590610c30565b60008112610a35575b6008548091136109505750846107a86106f0565b5061088957156108d4576060600080516020610c4d833981519152916107d16024358254610c30565b81555b5492604093845191825260208201524284820152a16107f161067a565b92600184526020840191602435835280850192600084526060860192600084526108196106d0565b600081526080880181905287511561088e575042600755600a54600019811461072857600101600a55610889575192519151928151948552602085015283015260608201527fe2fda04fb042c46fbc9776b5e84613a7f974ea2ef01888bde4d2761619093b51608060843592a290565b600080fd5b9550505090507f13f27b2ed0c6c57a52b8c77384429f7509b00afa2bd98073f778a4557d510a8691505160208152806108ce6084359460208301906105f5565b0390a290565b6000935060018303610907576060600080516020610c4d833981519152916108ff6024358254610c17565b81555b6107d4565b6002830361092a576060816000600080516020610c4d83398151915293556107d4565b9250600080516020610c4d833981519152606060009460038503610902578581556107d4565b9150507f3292625e148b1300775905872a14137cae9d29d31513a5bfcf8e00f451d23c3c935060a09250604051916060835260086060840152673837b9b4ba34b7b760c11b608084015260208301526040820152a1604051602081526013602082015272149a5cdac81b1a5b5a5d08195e18d959591959606a1b908160408201527f13f27b2ed0c6c57a52b8c77384429f7509b00afa2bd98073f778a4557d510a86606060843592a2610a0161067a565b9060008252600060208301526000604083015260006060830152610a236106b0565b90601382526020820152608082015290565b610a3e90610b22565b610794565b6000955060018503610a6157610a5c9060243590610c17565b61078b565b60028503610a715750600061078b565b600095506002198501610a5c57508461078b565b60405160208152600e60208201526d125b9d985b1a59081cda59db985b60921b908160408201527f13f27b2ed0c6c57a52b8c77384429f7509b00afa2bd98073f778a4557d510a86606060843592a2610adc61067a565b9060008252600060208301526000604083015260006060830152610afe6106b0565b90600e82526020820152608082015290565b60405163078a94c560e01b8152600490fd5b600160ff1b81146107285760000390565b610b3b6106f0565b50610b44610bed565b15610ba1576004803510156108895760243568a2a15d09519be000008082029082820481148315171561072857610b7961067a565b9260018452602084015260408301526060820152610b956106d0565b60008152608082015290565b610ba961067a565b60008152600060208201526000604082015260006060820152610bca6106b0565b600e81526d125b9d985b1a59081cda59db985b60921b6020820152608082015290565b602435151580610c0c575b80610c005790565b506103e8604435111590565b504260643511610bf8565b8181039291600013801582851316918412161761072857565b919091600083820193841291129080158216911516176107285756feb70d1457530e940b0dc1a7dfd2e9fba318d82e998591d73c9095797c8d5d6ed9a264697066735822122094fe9159f7321a24eb2469d9720e4115bfd62460fccfdfcf90c22e2c1140fa6164736f6c63430008140033",
+  "deployedBytecode": "0x608060408181526004918236101561001657600080fd5b600092833560e01c91826304646a49146105d95750816316c38b3c1461055957816326a9c1211461052c5781632ccac1ea146104dd5781632e2ed9fa146104be57816347842663146104965781634c782f8c1461043557816355b13a4f1461040c5781635c975abb146103e857816362ca84601461039457816380ea3de1146103675781638da5cb5b1461033f5781639c78a526146102ec5781639f1e6b02146102c3578163a329dc57146102a4578163a9cc9ae914610243578163c8696232146101c457508063cd7696cc1461019c578063d17a41a51461017e578063d534d63614610160578063e275c997146101425763f16673a41461011757600080fd5b3461013e578160031936011261013e5760035490516001600160a01b039091168152602090f35b5080fd5b503461013e578160031936011261013e57602090600a549051908152f35b503461013e578160031936011261013e576020906009549051908152f35b503461013e578160031936011261013e576020906007549051908152f35b503461013e578160031936011261013e5760015490516001600160a01b039091168152602090f35b8284346102405780600319360112610240576009549160085491600754600654906101ef828261071b565b42111561020d57505060609450915b81519384526020840152820152f35b906102179161071b565b9042820391821161022d575060609450916101fe565b634e487b7160e01b815260118652602490fd5b80fd5b919050346102a057826003193601126102a05782546001600160a01b0316330361029457826009548181131561027c575b508060095580f35b818112156102745761028d90610b22565b5081610274565b516282b42960e81b8152fd5b8280fd5b50503461013e578160031936011261013e576020906008549051908152f35b50503461013e578160031936011261013e5760025490516001600160a01b039091168152602090f35b9050346102a05760203660031901126102a05780356001600160a01b03818116939184900361033b5784541633036102945750506bffffffffffffffffffffffff60a01b600554161760055580f35b8480fd5b50503461013e578160031936011261013e57905490516001600160a01b039091168152602090f35b919050346102a05760203660031901126102a05782546001600160a01b0316330361029457503560065580f35b919050346102a05760203660031901126102a05781356001600160a01b03818116929183900361033b5784541633036103da575081546001600160a01b03191617905580f35b516282b42960e81b81529050fd5b50503461013e578160031936011261013e5760209060ff600b541690519015158152f35b50503461013e578160031936011261013e5760055490516001600160a01b039091168152602090f35b8284346102405760a036600319011261024057506104516106f0565b506001546001600160a01b031633036102945760ff600b5416610489576104859061047a61073e565b905191829182610635565b0390f35b5163ab35696f60e01b8152fd5b9050346102a057826003193601126102a0575490516001600160a01b03909116815260209150f35b50503461013e5760a036600319011261013e576104859061047a610b33565b9050346102a05760203660031901126102a05780356001600160a01b03818116939184900361033b5784541633036102945750506bffffffffffffffffffffffff60a01b600154161760015580f35b919050346102a05760203660031901126102a05782546001600160a01b0316330361029457503560085580f35b919050346102a05760203660031901126102a0578135918215158093036105d55783546001600160a01b031633036105c857507f31311016d7204faff81880133e3db244ae8a8b9ce15e83e2432258226d15f9429160209160ff19600b541660ff831617600b5551908152a180f35b90516282b42960e81b8152fd5b8380fd5b84903461013e578160031936011261013e576020906006548152f35b919082519283825260005b848110610621575050826000602080949584010152601f8019910116010190565b602081830181015184830182015201610600565b60c060806106779360208452805115156020850152602081015160408501526040810151606085015260608101518285015201519160a08082015201906105f5565b90565b6040519060a0820182811067ffffffffffffffff82111761069a57604052565b634e487b7160e01b600052604160045260246000fd5b604051906040820182811067ffffffffffffffff82111761069a57604052565b604051906020820182811067ffffffffffffffff82111761069a57604052565b6106f861067a565b906000825260006020830152600060408301526000606083015260606080830152565b9190820180921161072857565b634e487b7160e01b600052601160045260246000fd5b61074d6007546006549061071b565b4210610b105761075b610bed565b15610a85576009805490816004359160048310159384610889578315908115610a435761078b9060243590610c30565b60008112610a35575b6008548091136109505750846107a86106f0565b5061088957156108d4576060600080516020610c4d833981519152916107d16024358254610c30565b81555b5492604093845191825260208201524284820152a16107f161067a565b92600184526020840191602435835280850192600084526060860192600084526108196106d0565b600081526080880181905287511561088e575042600755600a54600019811461072857600101600a55610889575192519151928151948552602085015283015260608201527fe2fda04fb042c46fbc9776b5e84613a7f974ea2ef01888bde4d2761619093b51608060843592a290565b600080fd5b9550505090507f13f27b2ed0c6c57a52b8c77384429f7509b00afa2bd98073f778a4557d510a8691505160208152806108ce6084359460208301906105f5565b0390a290565b6000935060018303610907576060600080516020610c4d833981519152916108ff6024358254610c17565b81555b6107d4565b6002830361092a576060816000600080516020610c4d83398151915293556107d4565b9250600080516020610c4d833981519152606060009460038503610902578581556107d4565b9150507f3292625e148b1300775905872a14137cae9d29d31513a5bfcf8e00f451d23c3c935060a09250604051916060835260086060840152673837b9b4ba34b7b760c11b608084015260208301526040820152a1604051602081526013602082015272149a5cdac81b1a5b5a5d08195e18d959591959606a1b908160408201527f13f27b2ed0c6c57a52b8c77384429f7509b00afa2bd98073f778a4557d510a86606060843592a2610a0161067a565b9060008252600060208301526000604083015260006060830152610a236106b0565b90601382526020820152608082015290565b610a3e90610b22565b610794565b6000955060018503610a6157610a5c9060243590610c17565b61078b565b60028503610a715750600061078b565b600095506002198501610a5c57508461078b565b60405160208152600e60208201526d125b9d985b1a59081cda59db985b60921b908160408201527f13f27b2ed0c6c57a52b8c77384429f7509b00afa2bd98073f778a4557d510a86606060843592a2610adc61067a565b9060008252600060208301526000604083015260006060830152610afe6106b0565b90600e82526020820152608082015290565b60405163078a94c560e01b8152600490fd5b600160ff1b81146107285760000390565b610b3b6106f0565b50610b44610bed565b15610ba1576004803510156108895760243568a2a15d09519be000008082029082820481148315171561072857610b7961067a565b9260018452602084015260408301526060820152610b956106d0565b60008152608082015290565b610ba961067a565b60008152600060208201526000604082015260006060820152610bca6106b0565b600e81526d125b9d985b1a59081cda59db985b60921b6020820152608082015290565b602435151580610c0c575b80610c005790565b506103e8604435111590565b504260643511610bf8565b8181039291600013801582851316918412161761072857565b919091600083820193841291129080158216911516176107285756feb70d1457530e940b0dc1a7dfd2e9fba318d82e998591d73c9095797c8d5d6ed9a264697066735822122094fe9159f7321a24eb2469d9720e4115bfd62460fccfdfcf90c22e2c1140fa6164736f6c63430008140033",
+  "devdoc": {
+    "details": "Receives off-chain signals and executes trades with safety checks",
+    "kind": "dev",
+    "methods": {
+      "executeSignal((uint8,uint256,uint256,uint256,bytes32))": {
+        "params": {
+          "signal": "The trade signal to execute"
+        }
+      }
+    },
+    "title": "SqueethArbExecutor",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {
+      "cooldownPeriod()": {
+        "notice": "Minimum time between signals (anti-spam)"
+      },
+      "currentPosition()": {
+        "notice": "Current position (positive = long, negative = short)"
+      },
+      "emergencyClose()": {
+        "notice": "Emergency close all positions"
+      },
+      "ethPool()": {
+        "notice": "ETH/USDC pool for hedging"
+      },
+      "executeSignal((uint8,uint256,uint256,uint256,bytes32))": {
+        "notice": "Execute an arbitrage signal"
+      },
+      "getPositionDetails()": {
+        "notice": "Get current position details"
+      },
+      "lastSignalTime()": {
+        "notice": "Last signal timestamp"
+      },
+      "maxPositionSize()": {
+        "notice": "Maximum position size"
+      },
+      "owner()": {
+        "notice": "Owner/admin of the contract"
+      },
+      "paused()": {
+        "notice": "Whether the contract is paused"
+      },
+      "riskManager()": {
+        "notice": "Risk manager contract"
+      },
+      "signalCaller()": {
+        "notice": "Approved signal caller"
+      },
+      "simulateTrade((uint8,uint256,uint256,uint256,bytes32))": {
+        "notice": "Simulate trade execution (gas-free preview)"
+      },
+      "squeethPool()": {
+        "notice": "Squeeth pool address"
+      },
+      "totalTrades()": {
+        "notice": "Total executed trades"
+      },
+      "volatilityOracle()": {
+        "notice": "Volatility oracle contract"
+      }
+    },
+    "notice": "Executes arbitrage trades for Squeeth power perpetuals",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 1631,
+        "contract": "contracts/SqueethArbExecutor.sol:SqueethArbExecutor",
+        "label": "owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 1634,
+        "contract": "contracts/SqueethArbExecutor.sol:SqueethArbExecutor",
+        "label": "signalCaller",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_address"
+      },
+      {
+        "astId": 1637,
+        "contract": "contracts/SqueethArbExecutor.sol:SqueethArbExecutor",
+        "label": "squeethPool",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_address"
+      },
+      {
+        "astId": 1640,
+        "contract": "contracts/SqueethArbExecutor.sol:SqueethArbExecutor",
+        "label": "ethPool",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_address"
+      },
+      {
+        "astId": 1643,
+        "contract": "contracts/SqueethArbExecutor.sol:SqueethArbExecutor",
+        "label": "riskManager",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_address"
+      },
+      {
+        "astId": 1646,
+        "contract": "contracts/SqueethArbExecutor.sol:SqueethArbExecutor",
+        "label": "volatilityOracle",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_address"
+      },
+      {
+        "astId": 1649,
+        "contract": "contracts/SqueethArbExecutor.sol:SqueethArbExecutor",
+        "label": "cooldownPeriod",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1652,
+        "contract": "contracts/SqueethArbExecutor.sol:SqueethArbExecutor",
+        "label": "lastSignalTime",
+        "offset": 0,
+        "slot": "7",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1655,
+        "contract": "contracts/SqueethArbExecutor.sol:SqueethArbExecutor",
+        "label": "maxPositionSize",
+        "offset": 0,
+        "slot": "8",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1658,
+        "contract": "contracts/SqueethArbExecutor.sol:SqueethArbExecutor",
+        "label": "currentPosition",
+        "offset": 0,
+        "slot": "9",
+        "type": "t_int256"
+      },
+      {
+        "astId": 1661,
+        "contract": "contracts/SqueethArbExecutor.sol:SqueethArbExecutor",
+        "label": "totalTrades",
+        "offset": 0,
+        "slot": "10",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1664,
+        "contract": "contracts/SqueethArbExecutor.sol:SqueethArbExecutor",
+        "label": "paused",
+        "offset": 0,
+        "slot": "11",
+        "type": "t_bool"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_int256": {
+        "encoding": "inplace",
+        "label": "int256",
+        "numberOfBytes": "32"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}
